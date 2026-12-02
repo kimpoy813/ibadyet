@@ -29,7 +29,7 @@ export default function BudgetsPage() {
           <h1 className="text-[22px] lg:text-2xl font-black text-ink tracking-tight">Monthly Budgets</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">{monthLabel(mk)} · envelope-style limits per category, tracked live.</p>
         </div>
-        <button onClick={() => setAdding(true)} disabled={unbudgeted.length === 0} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 disabled:opacity-40 transition-colors">
+        <button onClick={() => setAdding(true)} disabled={unbudgeted.length === 0} className="flex items-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-2.5 text-[11.5px] font-black hover:bg-[#12836F] disabled:opacity-40 transition-colors">
           <Plus size={14} strokeWidth={3} /> New Budget
         </button>
       </div>
@@ -67,7 +67,7 @@ export default function BudgetsPage() {
           title="No budgets set yet"
           hint="Create envelopes for your top spending categories — food, groceries, transport — and watch them fill up as you spend."
           action={
-            <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-xs font-black">
+            <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-2.5 text-xs font-black">
               <Plus size={14} strokeWidth={3} /> Add your first budget
             </button>
           }
@@ -81,9 +81,9 @@ export default function BudgetsPage() {
             const remaining = b.limit - b.spent;
             const status = pct >= 100 ? "over" : pct >= 80 ? "warn" : "ok";
             return (
-              <Card key={b.id} className={cx("p-4 transition-shadow", status === "over" && "ring-1 ring-rose-300")}>
+              <Card key={b.id} className={cx("p-4 transition-shadow", status === "over" && "ring-1 ring-danger")}>
                 <div className="flex items-start gap-3">
-                  <span className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${cat.color}1f`, color: cat.color }}>
+                  <span className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 bg-white/[0.05] text-ink-muted">
                     <Icon size={20} strokeWidth={2} />
                   </span>
                   <div className="flex-1 min-w-0">
@@ -91,14 +91,14 @@ export default function BudgetsPage() {
                       <p className="font-extrabold text-ink text-[13px] truncate">{cat.name}</p>
                       <span className={cx(
                         "text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0",
-                        status === "over" ? "bg-rose-400/10 text-rose-300" : status === "warn" ? "bg-amber-400/10 text-amber-300" : "bg-emerald-400/10 text-emerald-300"
+                        status === "over" ? "bg-danger/10 text-danger" : status === "warn" ? "bg-amber-400/10 text-amber-300" : "bg-accent/[0.12] text-accent-bright"
                       )}>
                         {status === "over" ? "Over" : status === "warn" ? "Almost" : "On track"}
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-2 mt-1">
                       <p className="text-sm font-black tabular-nums text-ink">{fmtPHP0(b.spent)} <span className="text-[10px] text-ink-muted font-bold">of {fmtPHP0(b.limit)}</span></p>
-                      <p className={cx("text-[10px] tabular-nums font-bold", remaining >= 0 ? "text-emerald-300" : "text-rose-400")}>
+                      <p className={cx("text-[10px] tabular-nums font-bold", remaining >= 0 ? "text-accent-bright" : "text-danger")}>
                         {remaining >= 0 ? `${fmtPHP0(remaining)} left` : `${fmtPHP0(-remaining)} over`}
                       </p>
                     </div>
@@ -109,7 +109,7 @@ export default function BudgetsPage() {
                   <button onClick={() => setEditing({ categoryId: b.categoryId, limit: b.limit })} aria-label="Edit budget" className="p-2 rounded-lg text-ink hover:bg-white/5 transition-colors">
                     <Pencil size={13} />
                   </button>
-                  <button onClick={() => setDeletingId(b.id)} aria-label="Delete budget" className="p-2 rounded-lg text-rose-400 hover:bg-rose-400/10 transition-colors">
+                  <button onClick={() => setDeletingId(b.id)} aria-label="Delete budget" className="p-2 rounded-lg text-danger hover:bg-danger/10 transition-colors">
                     <Trash2 size={13} />
                   </button>
                 </div>
@@ -191,14 +191,14 @@ function BudgetModal({
           <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Monthly limit (₱)</label>
           <input autoFocus inputMode="decimal" value={limit} onChange={(e) => { setLimit(e.target.value); setError(""); }} placeholder="e.g. 5000" className="w-full mt-1 rounded-xl border border-white/15 bg-pine-900 px-3 py-2.5 text-lg font-bold tabular-nums outline-none focus:border-accent focus:ring-2 focus:ring-accent/25" />
         </div>
-        {error && <p className="text-xs font-semibold text-rose-400">{error}</p>}
+        {error && <p className="text-xs font-semibold text-danger">{error}</p>}
         <button
           onClick={() => {
             const val = parseFloat(limit.replace(/,/g, ""));
             if (!effectiveCategory || !Number.isFinite(val) || val <= 0) { setError("Enter a limit above zero."); return; }
             onSubmit(effectiveCategory, Math.round(val * 100) / 100);
           }}
-          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-accent text-white font-bold text-sm py-3.5 hover:bg-[#12836F] transition-colors"
         >
           Save budget
         </button>

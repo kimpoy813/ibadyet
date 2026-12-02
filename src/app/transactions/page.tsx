@@ -91,16 +91,16 @@ export default function TransactionsPage() {
       {/* Summary bar */}
       <div className="grid grid-cols-3 gap-2">
         <Card className="px-3 py-2.5">
-          <p className="text-[8.5px] uppercase tracking-wider font-bold text-emerald-300">Income</p>
+          <p className="text-[8.5px] uppercase tracking-wider font-bold text-accent-bright">Income</p>
           <p className="text-[13px] sm:text-base font-black tabular-nums text-ink">{fmtPHP(totals.income)}</p>
         </Card>
         <Card className="px-3 py-2.5">
-          <p className="text-[8.5px] uppercase tracking-wider font-bold text-rose-400">Expenses</p>
+          <p className="text-[8.5px] uppercase tracking-wider font-bold text-danger">Expenses</p>
           <p className="text-[13px] sm:text-base font-black tabular-nums text-ink">{fmtPHP(totals.expense)}</p>
         </Card>
         <Card className="px-3 py-2.5">
-          <p className="text-[8.5px] uppercase tracking-wider font-bold text-sky-300">Net</p>
-          <p className={cx("text-[13px] sm:text-base font-black tabular-nums", totals.net >= 0 ? "text-emerald-400" : "text-rose-400")}>
+          <p className="text-[8.5px] uppercase tracking-wider font-bold text-accent-bright">Net</p>
+          <p className={cx("text-[13px] sm:text-base font-black tabular-nums", totals.net >= 0 ? "text-accent-bright" : "text-danger")}>
             {totals.net >= 0 ? "+" : "−"}{fmtPHP(Math.abs(totals.net))}
           </p>
         </Card>
@@ -148,7 +148,7 @@ export default function TransactionsPage() {
         </select>
 
         {activeFilters > 0 && (
-          <button onClick={clearFilters} className="text-[11px] font-bold text-rose-400 hover:text-rose-300 underline underline-offset-2">
+          <button onClick={clearFilters} className="text-[11px] font-bold text-danger hover:text-danger underline underline-offset-2">
             Clear ({activeFilters})
           </button>
         )}
@@ -172,7 +172,7 @@ export default function TransactionsPage() {
               <div key={date}>
                 <div className="flex items-center justify-between px-1 mb-1.5">
                   <p className="text-[10.5px] font-black uppercase tracking-[0.12em] text-pine-800/80">{fmtDate(date)}</p>
-                  <p className={cx("text-[10px] font-bold tabular-nums", dayTotal >= 0 ? "text-emerald-300" : "text-rose-400")}>
+                  <p className={cx("text-[10px] font-bold tabular-nums", dayTotal >= 0 ? "text-accent-bright" : "text-danger")}>
                     {dayTotal >= 0 ? "+" : "−"}{fmtPHP(Math.abs(dayTotal))}
                   </p>
                 </div>
@@ -185,7 +185,7 @@ export default function TransactionsPage() {
                       <button
                         onClick={() => setConfirmDelete(tx.id)}
                         aria-label="Delete transaction"
-                        className="p-2.5 mr-1 rounded-xl text-rose-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors shrink-0"
+                        className="p-2.5 mr-1 rounded-xl text-danger hover:text-danger hover:bg-danger/10 transition-colors shrink-0"
                       >
                         <Trash2 size={15} />
                       </button>

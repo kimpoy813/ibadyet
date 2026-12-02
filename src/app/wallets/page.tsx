@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Plus, Smartphone, Banknote, Landmark, RefreshCw, ShieldCheck, Pencil, Trash2,
-  ChevronDown, Check, Link2, Wallet as WalletIcon, Loader2, Building2, Info,
+  ChevronDown, Link2, Wallet as WalletIcon, Loader2, Building2, Info,
 } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { cx, fmtPHP, fmtPHP0 } from "@/lib/utils";
@@ -11,18 +11,16 @@ import { WALLET_ICONS, walletIcon } from "@/lib/categories";
 import { Card, EmptyState, Modal, SectionHeader } from "@/components/ui";
 import type { Wallet, WalletType } from "@/lib/types";
 
-const COLOR_CHOICES = ["#0b84f3", "#00b140", "#ee4d2d", "#f59e0b", "#1e3a8a", "#c8102e", "#ff6600", "#0d9488", "#8b5cf6", "#ec4899"];
-
 const PROVIDERS = [
-  { name: "GCash", type: "ewallet" as WalletType, color: "#0b84f3", icon: "smartphone", hint: "Mobile number linked to GCash" },
-  { name: "Maya", type: "ewallet" as WalletType, color: "#00b140", icon: "smartphone", hint: "Mobile number linked to Maya" },
-  { name: "GrabPay", type: "ewallet" as WalletType, color: "#00b14f", icon: "smartphone", hint: "Mobile number linked to GrabPay" },
-  { name: "ShopeePay", type: "ewallet" as WalletType, color: "#ee4d2d", icon: "smartphone", hint: "Mobile number linked to ShopeePay" },
-  { name: "BDO", type: "bank" as WalletType, color: "#1e3a8a", icon: "landmark", hint: "Account number (10-digit)" },
-  { name: "BPI", type: "bank" as WalletType, color: "#c8102e", icon: "landmark", hint: "Account number" },
-  { name: "UnionBank", type: "bank" as WalletType, color: "#ff6600", icon: "landmark", hint: "Account number" },
-  { name: "Metrobank", type: "bank" as WalletType, color: "#0033a0", icon: "building", hint: "Account number" },
-  { name: "GoTyme", type: "bank" as WalletType, color: "#d4a017", icon: "building", hint: "Account number" },
+  { name: "GCash", type: "ewallet" as WalletType, color: "#8FD8C8", icon: "smartphone", hint: "Mobile number linked to GCash" },
+  { name: "Maya", type: "ewallet" as WalletType, color: "#8FD8C8", icon: "smartphone", hint: "Mobile number linked to Maya" },
+  { name: "GrabPay", type: "ewallet" as WalletType, color: "#8FD8C8", icon: "smartphone", hint: "Mobile number linked to GrabPay" },
+  { name: "ShopeePay", type: "ewallet" as WalletType, color: "#8FD8C8", icon: "smartphone", hint: "Mobile number linked to ShopeePay" },
+  { name: "BDO", type: "bank" as WalletType, color: "#8FD8C8", icon: "landmark", hint: "Account number (10-digit)" },
+  { name: "BPI", type: "bank" as WalletType, color: "#8FD8C8", icon: "landmark", hint: "Account number" },
+  { name: "UnionBank", type: "bank" as WalletType, color: "#8FD8C8", icon: "landmark", hint: "Account number" },
+  { name: "Metrobank", type: "bank" as WalletType, color: "#8FD8C8", icon: "building", hint: "Account number" },
+  { name: "GoTyme", type: "bank" as WalletType, color: "#8FD8C8", icon: "building", hint: "Account number" },
 ];
 
 function timeAgo(iso?: string | null) {
@@ -80,7 +78,7 @@ export default function WalletsPage() {
           <button onClick={() => openQuickAdd("transfer")} className="flex items-center gap-1.5 rounded-2xl border border-white/20 bg-pine-900 px-3.5 py-2.5 text-[11.5px] font-bold text-ink hover:border-white/25 transition-colors">
             <RefreshCw size={14} /> Transfer
           </button>
-          <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors shadow-lg shadow-black/40">
+          <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-2.5 text-[11.5px] font-black hover:bg-[#12836F] transition-colors shadow-lg shadow-black/40">
             <Link2 size={14} strokeWidth={2.5} /> Link Wallet
           </button>
         </div>
@@ -89,9 +87,9 @@ export default function WalletsPage() {
       {/* Summary strip */}
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {[
-          { label: "E-Wallets", value: totals.ewallet, icon: Smartphone, tint: "text-sky-300 bg-sky-400/10" },
-          { label: "Cash on Hand", value: totals.cash, icon: Banknote, tint: "text-amber-400 bg-amber-400/10" },
-          { label: "Banks", value: totals.bank, icon: Landmark, tint: "text-indigo-300 bg-indigo-400/10" },
+          { label: "E-Wallets", value: totals.ewallet, icon: Smartphone, tint: "text-accent-bright bg-accent/[0.12]" },
+          { label: "Cash on Hand", value: totals.cash, icon: Banknote, tint: "text-accent-bright bg-accent/[0.12]" },
+          { label: "Banks", value: totals.bank, icon: Landmark, tint: "text-accent-bright bg-accent/[0.12]" },
         ].map(({ label, value, icon: Icon, tint }) => (
           <Card key={label} className="p-3 sm:p-4">
             <span className={cx("inline-flex w-8 h-8 rounded-xl items-center justify-center", tint)}><Icon size={16} /></span>
@@ -107,7 +105,7 @@ export default function WalletsPage() {
           title="No wallets connected yet"
           hint="Link your GCash, Maya or bank account — or add cash on hand to start tracking everything in one place."
           action={
-            <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-xs font-black">
+            <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-2.5 text-xs font-black">
               <Plus size={14} strokeWidth={3} /> Link your first wallet
             </button>
           }
@@ -125,15 +123,15 @@ export default function WalletsPage() {
               const syncing = syncingId === w.id;
               return (
                 <Card key={w.id} className="relative overflow-hidden p-4">
-                  <div aria-hidden className="absolute inset-y-0 left-0 w-1.5" style={{ backgroundColor: w.color }} />
+                  <div aria-hidden className="absolute inset-y-4 left-0 w-px bg-white/[0.07]" />
                   <div className="flex items-start gap-3 pl-1">
-                    <span className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 text-white shadow-inner" style={{ backgroundColor: w.color }}>
-                      <Icon size={22} strokeWidth={1.8} />
+                    <span className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 bg-white/[0.05] text-ink">
+                      <Icon size={22} strokeWidth={2} />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
                         <p className="font-extrabold text-ink text-[13px] truncate">{w.name}</p>
-                        {w.linked && <ShieldCheck size={13} className="text-emerald-400 shrink-0" aria-label="Securely linked" />}
+                        {w.linked && <ShieldCheck size={13} className="text-accent-bright shrink-0" aria-label="Securely linked" />}
                       </div>
                       <p className="text-[10px] text-ink-muted truncate mt-0.5">
                         {w.linked
@@ -157,7 +155,7 @@ export default function WalletsPage() {
                     <button onClick={() => setEditing(w)} aria-label={`Edit ${w.name}`} className="p-2 rounded-lg text-ink hover:bg-white/5 transition-colors">
                       <Pencil size={14} />
                     </button>
-                    <button onClick={() => setDeleting(w)} aria-label={`Delete ${w.name}`} className="p-2 rounded-lg text-rose-400 hover:bg-rose-400/10 transition-colors">
+                    <button onClick={() => setDeleting(w)} aria-label={`Delete ${w.name}`} className="p-2 rounded-lg text-danger hover:bg-danger/10 transition-colors">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -231,7 +229,7 @@ function WalletFormModal({
 }) {
   const [name, setName] = useState(initial?.name ?? "");
   const [type, setType] = useState<WalletType>(initial?.type ?? "cash");
-  const [color, setColor] = useState(initial?.color ?? COLOR_CHOICES[6]);
+  const color = initial?.color ?? "#8FD8C8"; // palette is monochrome — no per-wallet hues
   const [icon, setIcon] = useState(initial?.icon ?? "banknote");
   const [bal, setBal] = useState(initial ? String(initial.initialBalance) : "");
   const [masked, setMasked] = useState(initial?.maskedNumber ?? "");
@@ -251,7 +249,7 @@ function WalletFormModal({
           <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Type</label>
           <div className="grid grid-cols-3 gap-1.5 mt-1">
             {([["ewallet", "E-Wallet", Smartphone], ["cash", "Cash", Banknote], ["bank", "Bank", Landmark]] as const).map(([val, label, Icon]) => (
-              <button key={val} onClick={() => setType(val)} className={cx("flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-[11px] font-bold transition-all", type === val ? "border-pine-700 bg-pine-900 text-accent-bright" : "border-white/15 text-ink")}>
+              <button key={val} onClick={() => setType(val)} className={cx("flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-[11px] font-bold transition-all", type === val ? "border-accent bg-accent text-white" : "border-white/15 text-ink")}>
                 <Icon size={14} /> {label}
               </button>
             ))}
@@ -268,29 +266,19 @@ function WalletFormModal({
           </div>
         </div>
         <div>
-          <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Color</label>
-          <div className="flex flex-wrap gap-2 mt-1.5">
-            {COLOR_CHOICES.map((c) => (
-              <button key={c} onClick={() => setColor(c)} aria-label={`Color ${c}`} className={cx("w-8 h-8 rounded-full flex items-center justify-center transition-transform", color === c ? "ring-2 ring-offset-2 ring-white/20 scale-110" : "")} style={{ backgroundColor: c }}>
-                {color === c && <Check size={14} className="text-white" strokeWidth={3.5} />}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div>
           <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Icon</label>
           <div className="flex flex-wrap gap-2 mt-1.5">
             {iconKeys.map((k) => {
               const Icon = WALLET_ICONS[k];
               return (
-                <button key={k} onClick={() => setIcon(k)} aria-label={k} className={cx("w-9 h-9 rounded-xl flex items-center justify-center border transition-all", icon === k ? "border-pine-700 bg-pine-900 text-accent-bright" : "border-white/15 text-ink")}>
+                <button key={k} onClick={() => setIcon(k)} aria-label={k} className={cx("w-9 h-9 rounded-xl flex items-center justify-center border transition-all", icon === k ? "border-accent bg-accent text-white" : "border-white/15 text-ink")}>
                   <Icon size={17} />
                 </button>
               );
             })}
           </div>
         </div>
-        {error && <p className="text-xs font-semibold text-rose-400 bg-rose-400/10 border border-rose-400/40/25 rounded-xl px-3 py-2">{error}</p>}
+        {error && <p className="text-xs font-semibold text-danger bg-danger/10 border border-danger/25 rounded-xl px-3 py-2">{error}</p>}
         <button
           onClick={() => {
             const amount = parseFloat(bal.replace(/,/g, "")) || 0;
@@ -303,7 +291,7 @@ function WalletFormModal({
               lastSync: initial?.lastSync ?? null,
             });
           }}
-          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-accent text-white font-bold text-sm py-3.5 hover:bg-[#12836F] transition-colors"
         >
           {initial ? "Save changes" : "Add wallet"}
         </button>
@@ -370,8 +358,8 @@ function LinkWalletModal({
     <Modal open={open} onClose={onClose} title="Link an E-Wallet or Bank">
       {stage === "idle" ? (
         <div className="space-y-3">
-          <div className="flex items-start gap-2 rounded-2xl bg-sky-400/10 border border-sky-400/25 px-3 py-2.5 text-[10.5px] text-sky-200 leading-snug">
-            <ShieldCheck size={15} className="shrink-0 mt-0.5 text-sky-300" />
+          <div className="flex items-start gap-2 rounded-2xl bg-accent/[0.12] border border-accent/25 px-3 py-2.5 text-[10.5px] text-accent-bright leading-snug">
+            <ShieldCheck size={15} className="shrink-0 mt-0.5 text-accent-bright" />
             <span>iBadyet requests <b>read-only</b> access. We never see or store your MPIN/password, and funds can never move without your approval.</span>
           </div>
 
@@ -400,7 +388,7 @@ function LinkWalletModal({
           <button
             onClick={start}
             disabled={number.replace(/\D/g, "").length < 7}
-            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-accent text-white font-bold text-sm py-3.5 hover:bg-[#12836F] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
             <Link2 size={16} strokeWidth={2.5} /> Connect securely
           </button>

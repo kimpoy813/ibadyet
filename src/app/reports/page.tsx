@@ -11,7 +11,7 @@ import { cx, fmtPHP0, monthKey, last6Months, spendingByCategory, downloadCSV, tr
 import { categoryById } from "@/lib/categories";
 import { Card, SectionHeader, EmptyState } from "@/components/ui";
 
-const DONUT_COLORS = ["#f97316", "#22c55e", "#3b82f6", "#ec4899", "#eab308", "#8b5cf6", "#06b6d4", "#ef4444", "#14b8a6", "#64748b"];
+const DONUT_COLORS = ["#8FD8C8", "#4FBFA8", "#2FA896", "#0F766E", "#3E4D5C", "#93A0AB"];
 
 export default function ReportsPage() {
   const { state, toast } = useStore();
@@ -63,9 +63,9 @@ export default function ReportsPage() {
       {/* Headline stats */}
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {[
-          { icon: TrendingUp, label: "Savings rate (6 mo)", value: `${trendRate.toFixed(0)}%`, tint: trendRate >= 0 ? "text-emerald-400 bg-emerald-400/10" : "text-rose-400 bg-rose-400/10" },
-          { icon: Scale, label: "Net this month", value: `${thisMonth.net >= 0 ? "+" : "−"}${fmtPHP0(Math.abs(thisMonth.net))}`, tint: thisMonth.net >= 0 ? "text-emerald-400 bg-emerald-400/10" : "text-rose-400 bg-rose-400/10" },
-          { icon: PiggyBank, label: "Saved this month", value: fmtPHP0(Math.max(0, thisMonth.income - thisMonth.expense)), tint: "text-teal-300 bg-teal-400/10" },
+          { icon: TrendingUp, label: "Savings rate (6 mo)", value: `${trendRate.toFixed(0)}%`, tint: trendRate >= 0 ? "text-accent-bright bg-accent/[0.12]" : "text-danger bg-danger/10" },
+          { icon: Scale, label: "Net this month", value: `${thisMonth.net >= 0 ? "+" : "−"}${fmtPHP0(Math.abs(thisMonth.net))}`, tint: thisMonth.net >= 0 ? "text-accent-bright bg-accent/[0.12]" : "text-danger bg-danger/10" },
+          { icon: PiggyBank, label: "Saved this month", value: fmtPHP0(Math.max(0, thisMonth.income - thisMonth.expense)), tint: "text-accent-bright bg-accent/[0.12]" },
         ].map(({ icon: Icon, label, value, tint }) => (
           <Card key={label} className="p-3 sm:p-4">
             <span className={cx("inline-flex w-8 h-8 rounded-xl items-center justify-center", tint)}><Icon size={16} /></span>
@@ -82,8 +82,8 @@ export default function ReportsPage() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={points} margin={{ top: 8, right: 4, left: -8, bottom: 0 }} barCategoryGap="28%">
               <CartesianGrid vertical={false} stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
-              <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#8F9BA6", fontWeight: 700 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fontSize: 10, fill: "#8F9BA6" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))} />
+              <XAxis dataKey="label" tick={{ fontSize: 11, fill: "#93A0AB", fontWeight: 700 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fontSize: 10, fill: "#93A0AB" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))} />
               <Tooltip cursor={{ fill: "rgba(255,255,255,0.05)" }} contentStyle={tooltipStyle} formatter={(value, name) => [fmtPHP0(Number(value)), name === "income" ? "Income" : "Expenses"] as [string, string]} />
               <Legend iconType="circle" iconSize={8} wrapperStyle={{ fontSize: 11, fontWeight: 700 }} />
               <Bar dataKey="income" name="income" fill="#8FD8C8" radius={[6, 6, 0, 0]} maxBarSize={34} />
@@ -140,14 +140,14 @@ export default function ReportsPage() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid vertical={false} stroke="rgba(255,255,255,0.06)" strokeDasharray="4 4" />
-                <XAxis dataKey="day" tick={{ fontSize: 9, fill: "#8F9BA6" }} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={18} />
-                <YAxis tick={{ fontSize: 9, fill: "#8F9BA6" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))} />
+                <XAxis dataKey="day" tick={{ fontSize: 9, fill: "#93A0AB" }} axisLine={false} tickLine={false} interval="preserveStartEnd" minTickGap={18} />
+                <YAxis tick={{ fontSize: 9, fill: "#93A0AB" }} axisLine={false} tickLine={false} tickFormatter={(v: number) => (v >= 1000 ? `${Math.round(v / 1000)}k` : String(v))} />
                 <Tooltip cursor={{ stroke: "#0F766E", strokeDasharray: "4 2" }} contentStyle={tooltipStyle} formatter={(value) => [fmtPHP0(Number(value)), "Spent"] as [string, string]} labelFormatter={(l) => `Day ${l}`} />
                 <Area type="monotone" dataKey="total" stroke="#0F766E" strokeWidth={2.5} fill="url(#burn)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
-          <p className="text-[10px] text-ink-muted mt-2 text-center">Savings rate this month: <b className={savingsRate >= 0 ? "text-emerald-300" : "text-rose-400"}>{savingsRate.toFixed(0)}%</b> of income kept</p>
+          <p className="text-[10px] text-ink-muted mt-2 text-center">Savings rate this month: <b className={savingsRate >= 0 ? "text-accent-bright" : "text-danger"}>{savingsRate.toFixed(0)}%</b> of income kept</p>
         </Card>
       </div>
     </div>
