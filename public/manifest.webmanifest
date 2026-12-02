@@ -4,8 +4,8 @@
   "description": "Connect your e-wallets and cash on hand, budget every peso, track bills and savings goals.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#14181B",
-  "theme_color": "#14181B",
+  "background_color": "#10161E",
+  "theme_color": "#10161E",
   "orientation": "portrait",
   "icons": [
     { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

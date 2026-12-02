@@ -74,16 +74,16 @@ export default function TransactionsPage() {
     toast(`Exported ${filtered.length} transactions`);
   };
 
-  const selectCls = "rounded-xl border border-pine-900/15 bg-white px-3 py-2 text-[11px] font-semibold text-pine-900 outline-none focus:border-pine-700";
+  const selectCls = "rounded-xl border border-white/15 bg-pine-900 px-3 py-2 text-[11px] font-semibold text-ink outline-none focus:border-accent";
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[22px] lg:text-2xl font-black text-pine-950 tracking-tight">Transactions</h1>
+          <h1 className="text-[22px] lg:text-2xl font-black text-ink tracking-tight">Transactions</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">Every peso in and out — searchable, filterable, exportable.</p>
         </div>
-        <button onClick={exportCSV} className="flex items-center gap-1.5 rounded-2xl border border-pine-900/20 bg-white px-3.5 py-2.5 text-[11.5px] font-bold text-pine-900 hover:border-pine-700 transition-colors">
+        <button onClick={exportCSV} className="flex items-center gap-1.5 rounded-2xl border border-white/20 bg-pine-900 px-3.5 py-2.5 text-[11.5px] font-bold text-ink hover:border-white/25 transition-colors">
           <Download size={14} /> Export CSV
         </button>
       </div>
@@ -91,16 +91,16 @@ export default function TransactionsPage() {
       {/* Summary bar */}
       <div className="grid grid-cols-3 gap-2">
         <Card className="px-3 py-2.5">
-          <p className="text-[8.5px] uppercase tracking-wider font-bold text-emerald-700">Income</p>
-          <p className="text-[13px] sm:text-base font-black tabular-nums text-pine-950">{fmtPHP(totals.income)}</p>
+          <p className="text-[8.5px] uppercase tracking-wider font-bold text-emerald-300">Income</p>
+          <p className="text-[13px] sm:text-base font-black tabular-nums text-ink">{fmtPHP(totals.income)}</p>
         </Card>
         <Card className="px-3 py-2.5">
-          <p className="text-[8.5px] uppercase tracking-wider font-bold text-rose-600">Expenses</p>
-          <p className="text-[13px] sm:text-base font-black tabular-nums text-pine-950">{fmtPHP(totals.expense)}</p>
+          <p className="text-[8.5px] uppercase tracking-wider font-bold text-rose-400">Expenses</p>
+          <p className="text-[13px] sm:text-base font-black tabular-nums text-ink">{fmtPHP(totals.expense)}</p>
         </Card>
         <Card className="px-3 py-2.5">
-          <p className="text-[8.5px] uppercase tracking-wider font-bold text-sky-800">Net</p>
-          <p className={cx("text-[13px] sm:text-base font-black tabular-nums", totals.net >= 0 ? "text-emerald-600" : "text-rose-600")}>
+          <p className="text-[8.5px] uppercase tracking-wider font-bold text-sky-300">Net</p>
+          <p className={cx("text-[13px] sm:text-base font-black tabular-nums", totals.net >= 0 ? "text-emerald-400" : "text-rose-400")}>
             {totals.net >= 0 ? "+" : "−"}{fmtPHP(Math.abs(totals.net))}
           </p>
         </Card>
@@ -115,10 +115,10 @@ export default function TransactionsPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search merchant, note, category…"
             aria-label="Search transactions"
-            className="w-full rounded-2xl border border-pine-900/15 bg-white pl-10 pr-9 py-2.5 text-xs outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20"
+            className="w-full rounded-2xl border border-white/15 bg-pine-900 pl-10 pr-9 py-2.5 text-xs outline-none focus:border-accent focus:ring-2 focus:ring-accent/25"
           />
           {query && (
-            <button onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink-muted hover:text-pine-900">
+            <button onClick={() => setQuery("")} aria-label="Clear search" className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink-muted hover:text-ink">
               <X size={14} />
             </button>
           )}
@@ -148,7 +148,7 @@ export default function TransactionsPage() {
         </select>
 
         {activeFilters > 0 && (
-          <button onClick={clearFilters} className="text-[11px] font-bold text-rose-600 hover:text-rose-700 underline underline-offset-2">
+          <button onClick={clearFilters} className="text-[11px] font-bold text-rose-400 hover:text-rose-300 underline underline-offset-2">
             Clear ({activeFilters})
           </button>
         )}
@@ -161,7 +161,7 @@ export default function TransactionsPage() {
           title="Nothing matches"
           hint={activeFilters > 0 ? "Try loosening your filters or search query." : "Add your first transaction with the + button."}
           action={activeFilters > 0 ? (
-            <button onClick={clearFilters} className="text-xs font-bold text-pine-800 underline underline-offset-2">Clear all filters</button>
+            <button onClick={clearFilters} className="text-xs font-bold text-ink underline underline-offset-2">Clear all filters</button>
           ) : undefined}
         />
       ) : (
@@ -172,11 +172,11 @@ export default function TransactionsPage() {
               <div key={date}>
                 <div className="flex items-center justify-between px-1 mb-1.5">
                   <p className="text-[10.5px] font-black uppercase tracking-[0.12em] text-pine-800/80">{fmtDate(date)}</p>
-                  <p className={cx("text-[10px] font-bold tabular-nums", dayTotal >= 0 ? "text-emerald-700" : "text-rose-600")}>
+                  <p className={cx("text-[10px] font-bold tabular-nums", dayTotal >= 0 ? "text-emerald-300" : "text-rose-400")}>
                     {dayTotal >= 0 ? "+" : "−"}{fmtPHP(Math.abs(dayTotal))}
                   </p>
                 </div>
-                <Card className="p-2 divide-y divide-pine-900/[0.05]">
+                <Card className="p-2 divide-y divide-white/[0.06]">
                   {txs.map((tx) => (
                     <div key={tx.id} className="flex items-center">
                       <div className="flex-1 min-w-0">
@@ -185,7 +185,7 @@ export default function TransactionsPage() {
                       <button
                         onClick={() => setConfirmDelete(tx.id)}
                         aria-label="Delete transaction"
-                        className="p-2.5 mr-1 rounded-xl text-rose-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0"
+                        className="p-2.5 mr-1 rounded-xl text-rose-400 hover:text-rose-400 hover:bg-rose-400/10 transition-colors shrink-0"
                       >
                         <Trash2 size={15} />
                       </button>
@@ -202,12 +202,12 @@ export default function TransactionsPage() {
 
       {/* Delete confirm */}
       <Modal open={!!confirmDelete} onClose={() => setConfirmDelete(null)} title="Delete transaction">
-        <p className="text-sm text-pine-950">Delete this transaction? Your wallet balances will be recalculated automatically.</p>
+        <p className="text-sm text-ink">Delete this transaction? Your wallet balances will be recalculated automatically.</p>
         <div className="flex gap-2 mt-4">
-          <button onClick={() => setConfirmDelete(null)} className="flex-1 rounded-2xl border border-pine-900/20 py-3 text-xs font-bold text-pine-900">Cancel</button>
+          <button onClick={() => setConfirmDelete(null)} className="flex-1 rounded-2xl border border-white/20 py-3 text-xs font-bold text-ink">Cancel</button>
           <button
             onClick={() => { if (confirmDelete) { deleteTransaction(confirmDelete); toast("Transaction deleted"); } setConfirmDelete(null); }}
-            className="flex-1 rounded-2xl bg-rose-600 text-white py-3 text-xs font-bold hover:bg-rose-700"
+            className="flex-1 rounded-2xl bg-danger text-white py-3 text-xs font-bold hover:bg-[#C8503F]"
           >
             Delete
           </button>

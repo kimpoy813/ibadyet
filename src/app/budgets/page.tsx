@@ -26,7 +26,7 @@ export default function BudgetsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[22px] lg:text-2xl font-black text-pine-950 tracking-tight">Monthly Budgets</h1>
+          <h1 className="text-[22px] lg:text-2xl font-black text-ink tracking-tight">Monthly Budgets</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">{monthLabel(mk)} · envelope-style limits per category, tracked live.</p>
         </div>
         <button onClick={() => setAdding(true)} disabled={unbudgeted.length === 0} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 disabled:opacity-40 transition-colors">
@@ -88,28 +88,28 @@ export default function BudgetsPage() {
                   </span>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-extrabold text-pine-950 text-[13px] truncate">{cat.name}</p>
+                      <p className="font-extrabold text-ink text-[13px] truncate">{cat.name}</p>
                       <span className={cx(
                         "text-[8.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0",
-                        status === "over" ? "bg-rose-100 text-rose-700" : status === "warn" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-700"
+                        status === "over" ? "bg-rose-400/10 text-rose-300" : status === "warn" ? "bg-amber-400/10 text-amber-300" : "bg-emerald-400/10 text-emerald-300"
                       )}>
                         {status === "over" ? "Over" : status === "warn" ? "Almost" : "On track"}
                       </span>
                     </div>
                     <div className="flex items-baseline justify-between gap-2 mt-1">
-                      <p className="text-sm font-black tabular-nums text-pine-950">{fmtPHP0(b.spent)} <span className="text-[10px] text-ink-muted font-bold">of {fmtPHP0(b.limit)}</span></p>
-                      <p className={cx("text-[10px] tabular-nums font-bold", remaining >= 0 ? "text-emerald-700" : "text-rose-600")}>
+                      <p className="text-sm font-black tabular-nums text-ink">{fmtPHP0(b.spent)} <span className="text-[10px] text-ink-muted font-bold">of {fmtPHP0(b.limit)}</span></p>
+                      <p className={cx("text-[10px] tabular-nums font-bold", remaining >= 0 ? "text-emerald-300" : "text-rose-400")}>
                         {remaining >= 0 ? `${fmtPHP0(remaining)} left` : `${fmtPHP0(-remaining)} over`}
                       </p>
                     </div>
                     <ProgressBar pct={pct} className="mt-2" />
                   </div>
                 </div>
-                <div className="flex items-center justify-end gap-1 mt-2.5 pt-2.5 border-t border-pine-900/[0.06]">
-                  <button onClick={() => setEditing({ categoryId: b.categoryId, limit: b.limit })} aria-label="Edit budget" className="p-2 rounded-lg text-pine-800 hover:bg-pine-900/5 transition-colors">
+                <div className="flex items-center justify-end gap-1 mt-2.5 pt-2.5 border-t border-white/[0.06]">
+                  <button onClick={() => setEditing({ categoryId: b.categoryId, limit: b.limit })} aria-label="Edit budget" className="p-2 rounded-lg text-ink hover:bg-white/5 transition-colors">
                     <Pencil size={13} />
                   </button>
-                  <button onClick={() => setDeletingId(b.id)} aria-label="Delete budget" className="p-2 rounded-lg text-rose-500 hover:bg-rose-50 transition-colors">
+                  <button onClick={() => setDeletingId(b.id)} aria-label="Delete budget" className="p-2 rounded-lg text-rose-400 hover:bg-rose-400/10 transition-colors">
                     <Trash2 size={13} />
                   </button>
                 </div>
@@ -144,12 +144,12 @@ export default function BudgetsPage() {
 
       {/* Delete confirm */}
       <Modal open={!!deletingId} onClose={() => setDeletingId(null)} title="Delete budget">
-        <p className="text-sm text-pine-950">Remove this spending envelope? Your transactions stay untouched.</p>
+        <p className="text-sm text-ink">Remove this spending envelope? Your transactions stay untouched.</p>
         <div className="flex gap-2 mt-4">
-          <button onClick={() => setDeletingId(null)} className="flex-1 rounded-2xl border border-pine-900/20 py-3 text-xs font-bold text-pine-900">Cancel</button>
+          <button onClick={() => setDeletingId(null)} className="flex-1 rounded-2xl border border-white/20 py-3 text-xs font-bold text-ink">Cancel</button>
           <button
             onClick={() => { if (deletingId) { deleteBudget(deletingId); toast("Budget deleted"); } setDeletingId(null); }}
-            className="flex-1 rounded-2xl bg-rose-600 text-white py-3 text-xs font-bold hover:bg-rose-700"
+            className="flex-1 rounded-2xl bg-danger text-white py-3 text-xs font-bold hover:bg-[#C8503F]"
           >
             Delete
           </button>
@@ -182,16 +182,16 @@ function BudgetModal({
         {!fixedCategoryId && (
           <div>
             <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Category</label>
-            <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="w-full mt-1 rounded-xl border border-pine-900/15 bg-white px-3 py-2.5 text-sm font-semibold outline-none focus:border-pine-700">
+            <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="w-full mt-1 rounded-xl border border-white/15 bg-pine-900 px-3 py-2.5 text-sm font-semibold outline-none focus:border-accent">
               {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
           </div>
         )}
         <div>
           <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Monthly limit (₱)</label>
-          <input autoFocus inputMode="decimal" value={limit} onChange={(e) => { setLimit(e.target.value); setError(""); }} placeholder="e.g. 5000" className="w-full mt-1 rounded-xl border border-pine-900/15 bg-white px-3 py-2.5 text-lg font-bold tabular-nums outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20" />
+          <input autoFocus inputMode="decimal" value={limit} onChange={(e) => { setLimit(e.target.value); setError(""); }} placeholder="e.g. 5000" className="w-full mt-1 rounded-xl border border-white/15 bg-pine-900 px-3 py-2.5 text-lg font-bold tabular-nums outline-none focus:border-accent focus:ring-2 focus:ring-accent/25" />
         </div>
-        {error && <p className="text-xs font-semibold text-rose-600">{error}</p>}
+        {error && <p className="text-xs font-semibold text-rose-400">{error}</p>}
         <button
           onClick={() => {
             const val = parseFloat(limit.replace(/,/g, ""));

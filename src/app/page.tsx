@@ -70,13 +70,13 @@ export default function Dashboard() {
       <div className="flex items-end justify-between">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-ink-muted">{greeting} 👋</p>
-          <h1 className="text-[22px] lg:text-2xl font-black text-pine-950 tracking-tight leading-tight mt-0.5">
+          <h1 className="text-[22px] lg:text-2xl font-black text-ink tracking-tight leading-tight mt-0.5">
             Your money, at a glance
           </h1>
         </div>
         <div className="hidden sm:block text-right">
           <p className="text-[10px] uppercase tracking-wider text-ink-muted font-bold">This month</p>
-          <p className="text-xs font-bold text-pine-800">{monthLabel(mk)}</p>
+          <p className="text-xs font-bold text-ink">{monthLabel(mk)}</p>
         </div>
       </div>
 
@@ -105,7 +105,7 @@ export default function Dashboard() {
               <p className="text-[13px] sm:text-sm font-extrabold tabular-nums mt-0.5">{fmtPHP0(income)}</p>
             </div>
             <div className="px-3 py-2.5">
-              <p className="text-[8.5px] uppercase tracking-wider text-[#E0A197] font-bold flex items-center gap-1"><ArrowUpRight size={10} /> Expenses</p>
+              <p className="text-[8.5px] uppercase tracking-wider text-[#EFA79A] font-bold flex items-center gap-1"><ArrowUpRight size={10} /> Expenses</p>
               <p className="text-[13px] sm:text-sm font-extrabold tabular-nums mt-0.5">{fmtPHP0(expense)}</p>
             </div>
             <div className="px-3 py-2.5">
@@ -135,11 +135,11 @@ export default function Dashboard() {
 
       {/* Budget alert strip */}
       {(overCount > 0 || nearCount > 0) && (
-        <Link href="/budgets" className="flex items-center gap-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 hover:border-amber-400 transition-colors">
-          <span className="w-9 h-9 rounded-xl bg-amber-400/30 text-amber-700 flex items-center justify-center shrink-0">
+        <Link href="/budgets" className="flex items-center gap-3 rounded-2xl border border-[#E2A64B]/30 bg-amber-400/10 px-4 py-3 hover:border-[#E2A64B]/40 transition-colors">
+          <span className="w-9 h-9 rounded-xl bg-amber-400/30 text-amber-300 flex items-center justify-center shrink-0">
             <AlertTriangle size={18} />
           </span>
-          <span className="text-xs font-semibold text-amber-900 leading-snug">
+          <span className="text-xs font-semibold text-amber-200 leading-snug">
             {overCount > 0 && <>{overCount} budget{overCount > 1 ? "s" : ""} exceeded. </>}
             {nearCount > 0 && <>{nearCount} near the limit (80%+). </>}
             <span className="underline underline-offset-2">Review budgets →</span>
@@ -152,12 +152,12 @@ export default function Dashboard() {
         <Card className="lg:col-span-3 p-4 sm:p-5">
           <SectionHeader
             title="Budgets this month"
-            action={<Link href="/budgets" className="text-pine-700 hover:text-pine-900 flex items-center gap-0.5">Manage <ChevronRight size={13} /></Link>}
+            action={<Link href="/budgets" className="text-ink-muted hover:text-ink flex items-center gap-0.5">Manage <ChevronRight size={13} /></Link>}
           />
           {budgetUsage.length === 0 ? (
             <p className="text-xs text-ink-muted py-6 text-center">No budgets yet — set one in the Budgets tab.</p>
           ) : (
-            <ul className="divide-y divide-pine-900/[0.06]">
+            <ul className="divide-y divide-white/[0.06]">
               {budgetUsage.slice(0, 5).map((b) => {
                 const cat = categoryById(b.categoryId);
                 const Icon = cat.icon;
@@ -168,9 +168,9 @@ export default function Dashboard() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
-                        <p className="text-[11.5px] font-bold text-pine-950 truncate">{cat.name}</p>
+                        <p className="text-[11.5px] font-bold text-ink truncate">{cat.name}</p>
                         <p className="text-[10px] tabular-nums text-ink-muted shrink-0">
-                          <span className={cx("font-bold", b.pct >= 100 ? "text-rose-600" : "text-pine-900")}>{fmtPHP0(b.spent)}</span> / {fmtPHP0(b.limit)}
+                          <span className={cx("font-bold", b.pct >= 100 ? "text-rose-400" : "text-ink")}>{fmtPHP0(b.spent)}</span> / {fmtPHP0(b.limit)}
                         </p>
                       </div>
                       <ProgressBar pct={b.pct} className="mt-1.5" />
@@ -186,33 +186,33 @@ export default function Dashboard() {
         <Card className="lg:col-span-2 p-4 sm:p-5">
           <SectionHeader
             title="Upcoming bills"
-            action={<Link href="/bills" className="text-pine-700 hover:text-pine-900 flex items-center gap-0.5">All <ChevronRight size={13} /></Link>}
+            action={<Link href="/bills" className="text-ink-muted hover:text-ink flex items-center gap-0.5">All <ChevronRight size={13} /></Link>}
           />
           {upcomingBills.length === 0 ? (
             <div className="py-5 text-center">
-              <CheckCircle2 size={28} className="text-emerald-500 mx-auto mb-1.5" />
-              <p className="text-xs font-bold text-pine-950">All bills paid for {monthLabel(mk).split(" ")[0]}!</p>
+              <CheckCircle2 size={28} className="text-emerald-400 mx-auto mb-1.5" />
+              <p className="text-xs font-bold text-ink">All bills paid for {monthLabel(mk).split(" ")[0]}!</p>
               <p className="text-[10.5px] text-ink-muted">Nothing left to pay this month.</p>
             </div>
           ) : (
             <ul className="space-y-2">
               {upcomingBills.map((b) => (
-                <li key={b.id} className="flex items-center gap-2.5 rounded-2xl border border-pine-900/10 px-3 py-2.5">
+                <li key={b.id} className="flex items-center gap-2.5 rounded-2xl border border-white/10 px-3 py-2.5">
                   <span className={cx(
                     "w-9 h-9 rounded-xl flex flex-col items-center justify-center shrink-0 leading-none",
-                    b.daysLeft < 0 ? "bg-rose-100 text-rose-700" : b.daysLeft <= 3 ? "bg-amber-100 text-amber-800" : "bg-pine-900/5 text-pine-800"
+                    b.daysLeft < 0 ? "bg-rose-400/10 text-rose-300" : b.daysLeft <= 3 ? "bg-amber-400/10 text-amber-300" : "bg-white/5 text-ink"
                   )}>
                     <span className="text-[13px] font-black">{b.dueDay}</span>
                     <span className="text-[6.5px] font-bold uppercase">{format(new Date(), "MMM")}</span>
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[11.5px] font-bold text-pine-950 truncate">{b.name}</span>
-                    <span className={cx("block text-[9.5px] font-semibold", b.daysLeft < 0 ? "text-rose-600" : "text-ink-muted")}>
+                    <span className="block text-[11.5px] font-bold text-ink truncate">{b.name}</span>
+                    <span className={cx("block text-[9.5px] font-semibold", b.daysLeft < 0 ? "text-rose-400" : "text-ink-muted")}>
                       {b.daysLeft < 0 ? `${-b.daysLeft}d overdue` : b.daysLeft === 0 ? "Due today" : `In ${b.daysLeft} day${b.daysLeft > 1 ? "s" : ""}`}
                       {b.autopay ? " · Auto-pay" : ""}
                     </span>
                   </span>
-                  <span className="text-[11px] font-extrabold tabular-nums text-pine-950 shrink-0">{fmtPHP0(b.amount)}</span>
+                  <span className="text-[11px] font-extrabold tabular-nums text-ink shrink-0">{fmtPHP0(b.amount)}</span>
                 </li>
               ))}
             </ul>
@@ -226,10 +226,10 @@ export default function Dashboard() {
           <div className="px-1.5 pt-1.5">
             <SectionHeader
               title="Recent transactions"
-              action={<Link href="/transactions" className="text-pine-700 hover:text-pine-900 flex items-center gap-0.5">See all <ChevronRight size={13} /></Link>}
+              action={<Link href="/transactions" className="text-ink-muted hover:text-ink flex items-center gap-0.5">See all <ChevronRight size={13} /></Link>}
             />
           </div>
-          <div className="divide-y divide-pine-900/[0.05]">
+          <div className="divide-y divide-white/[0.06]">
             {recent.map((tx) => (
               <TransactionRow key={tx.id} tx={tx} wallets={state.wallets} onEdit={(t) => openQuickAdd(t.type, t)} />
             ))}
@@ -250,8 +250,8 @@ export default function Dashboard() {
               )}
               <li className="flex gap-2">
                 {net >= 0
-                  ? <TrendingUp size={14} className="shrink-0 mt-0.5 text-emerald-600" />
-                  : <TrendingDown size={14} className="shrink-0 mt-0.5 text-rose-500" />}
+                  ? <TrendingUp size={14} className="shrink-0 mt-0.5 text-emerald-400" />
+                  : <TrendingDown size={14} className="shrink-0 mt-0.5 text-rose-400" />}
                 <span>
                   {net >= 0
                     ? <>You&apos;re <b>{fmtPHP0(net)} ahead</b> this month. Keep it up!</>
@@ -259,7 +259,7 @@ export default function Dashboard() {
                 </span>
               </li>
               <li className="flex gap-2">
-                <Sparkles size={14} className="shrink-0 mt-0.5 text-amber-600" />
+                <Sparkles size={14} className="shrink-0 mt-0.5 text-amber-400" />
                 <span>Day {new Date().getDate()} of {new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate()} — {Math.round(progress * 100)}% of the month gone. Review budgets before payday splurge.</span>
               </li>
             </ul>
@@ -268,7 +268,7 @@ export default function Dashboard() {
           <Card className="p-4 sm:p-5">
             <SectionHeader
               title="Savings goals"
-              action={<Link href="/goals" className="text-pine-700 hover:text-pine-900 flex items-center gap-0.5">All <ChevronRight size={13} /></Link>}
+              action={<Link href="/goals" className="text-ink-muted hover:text-ink flex items-center gap-0.5">All <ChevronRight size={13} /></Link>}
             />
             <div className="space-y-3">
               {goalsPreview.map((g) => (
@@ -276,8 +276,8 @@ export default function Dashboard() {
                   <span className="w-10 h-10 rounded-2xl flex items-center justify-center text-lg shrink-0" style={{ backgroundColor: `${g.color}22` }}>{g.emoji}</span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
-                      <p className="text-[11.5px] font-bold text-pine-950 truncate">{g.name}</p>
-                      <p className="text-[10px] tabular-nums font-bold text-pine-800 shrink-0">{Math.round(g.pct)}%</p>
+                      <p className="text-[11.5px] font-bold text-ink truncate">{g.name}</p>
+                      <p className="text-[10px] tabular-nums font-bold text-ink shrink-0">{Math.round(g.pct)}%</p>
                     </div>
                     <ProgressBar pct={g.pct} tone="lime" className="mt-1" />
                     <p className="text-[9px] text-ink-muted mt-0.5 tabular-nums">{fmtPHP0(g.saved)} of {fmtPHP0(g.target)}</p>

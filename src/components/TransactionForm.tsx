@@ -84,12 +84,12 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
   };
 
   const inputCls =
-    "w-full rounded-xl border border-pine-900/15 bg-white px-3 py-2.5 text-sm text-pine-950 placeholder:text-ink-muted/60 outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20 transition";
+    "w-full rounded-xl border border-white/15 bg-pine-900 px-3 py-2.5 text-sm text-ink placeholder:text-ink-muted/60 outline-none focus:border-accent focus:ring-2 focus:ring-accent/25 transition";
 
   return (
     <div>
       {/* Type segmented control */}
-      <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-pine-900/[0.06] mb-4">
+      <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-white/[0.06] mb-4">
         {(["expense", "income", "transfer"] as TxType[]).map((tOpt) => (
           <button
             key={tOpt}
@@ -97,7 +97,7 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
             className={cx(
               "py-2 rounded-xl text-xs font-bold uppercase tracking-wide transition-all",
               type === tOpt
-                ? "bg-white text-ink shadow-sm"
+                ? "bg-pine-900 text-ink shadow-sm"
                 : "text-ink-muted hover:text-ink"
             )}
           >
@@ -108,8 +108,8 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
 
       {/* Amount */}
       <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1">Amount (₱)</label>
-      <div className="flex items-center gap-2 rounded-2xl border border-pine-900/15 bg-white px-4 py-3 focus-within:border-pine-700 focus-within:ring-2 focus-within:ring-pine-700/20 transition">
-        <span className="text-2xl font-extrabold text-pine-800">₱</span>
+      <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-pine-900 px-4 py-3 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/25 transition">
+        <span className="text-2xl font-extrabold text-ink">₱</span>
         <input
           autoFocus
           inputMode="decimal"
@@ -117,7 +117,7 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
           onChange={(e) => { setAmount(e.target.value); setError(""); }}
           placeholder="0.00"
           aria-label="Amount in pesos"
-          className="w-full text-2xl font-extrabold tabular-nums outline-none bg-transparent text-pine-950 placeholder:text-pine-900/20"
+          className="w-full text-2xl font-extrabold tabular-nums outline-none bg-transparent text-ink placeholder:text-ink/20"
         />
       </div>
       <div className="flex gap-1.5 mt-2">
@@ -125,7 +125,7 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
           <button
             key={q}
             onClick={() => setAmount(String(q))}
-            className="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-pine-900/5 text-pine-800 hover:bg-pine-900/10 transition-colors"
+            className="px-2.5 py-1 text-[11px] font-semibold rounded-full bg-white/5 text-ink hover:bg-white/10 transition-colors"
           >
             +{q.toLocaleString()}
           </button>
@@ -148,11 +148,11 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
                     "flex flex-col items-center gap-1 py-2 px-1 rounded-2xl border text-center transition-all",
                     active
                       ? "border-pine-700 bg-pine-900 text-accent-bright shadow-md scale-[1.02]"
-                      : "border-pine-900/10 bg-white text-pine-900 hover:border-pine-700/40"
+                      : "border-white/10 bg-pine-900 text-ink hover:border-white/25"
                   )}
                 >
                   <Icon size={17} strokeWidth={2} />
-                  <span className={cx("text-[9px] leading-tight font-semibold", active ? "text-accent-bright" : "text-pine-800")}>
+                  <span className={cx("text-[9px] leading-tight font-semibold", active ? "text-accent-bright" : "text-ink")}>
                     {c.name}
                   </span>
                 </button>
@@ -205,11 +205,11 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
         <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional note…" className={inputCls} />
       </div>
 
-      {error && <p className="mt-3 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">{error}</p>}
+      {error && <p className="mt-3 text-xs font-semibold text-rose-400 bg-rose-400/10 border border-rose-400/40/25 rounded-xl px-3 py-2">{error}</p>}
 
       <button
         onClick={submit}
-        className="mt-4 w-full flex items-center justify-center gap-2 rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 active:scale-[0.99] transition shadow-lg shadow-pine-900/20"
+        className="mt-4 w-full flex items-center justify-center gap-2 rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 active:scale-[0.99] transition shadow-lg shadow-black/40"
       >
         <Check size={18} strokeWidth={3} />
         {editing ? "Save changes" : type === "income" ? "Add income" : type === "transfer" ? "Record transfer" : "Add expense"}

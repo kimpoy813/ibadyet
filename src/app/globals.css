@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Minimal Slate Mono — near-black slate panels, one deep teal accent */
-  --color-pine-950: #14181B;
-  --color-pine-900: #1B2126;
-  --color-pine-800: #232B32;
-  --color-pine-700: #2E3941;
-  --color-pine-600: #3D4954;
+  /* Refined Slate Mono — deep slate canvas, layered charcoal surfaces,
+     off-white ink, one deep teal accent + a soft mint highlight. */
+  --color-pine-950: #0B1016;
+  --color-pine-900: #161E27;
+  --color-pine-800: #1F2933;
+  --color-pine-700: #2C3844;
+  --color-pine-600: #3E4D5C;
   --color-accent: #0F766E;
   --color-accent-bright: #8FD8C8;
-  --color-cream: #F3F4F3;
-  --color-ink: #191D20;
-  --color-ink-muted: #646C72;
-  --color-danger: #B3392E;
+  --color-cream: #10161E;   /* app canvas (token kept for compatibility) */
+  --color-ink: #E8ECEF;     /* primary text on dark */
+  --color-ink-muted: #93A0AB;
+  --color-danger: #E0634F;
 }
 
 html {
   -webkit-tap-highlight-color: transparent;
+  color-scheme: dark;
 }
 
 body {
@@ -27,12 +29,12 @@ body {
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: #ffffff;
+  background: var(--color-accent-bright);
+  color: #0B1016;
 }
 
 *::-webkit-scrollbar { width: 6px; height: 6px; }
-*::-webkit-scrollbar-thumb { background: rgba(20, 24, 27, 0.22); border-radius: 999px; }
+*::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
 *::-webkit-scrollbar-track { background: transparent; }
 
 @keyframes fadeIn {
@@ -56,6 +58,6 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-accent-bright);
   outline-offset: 2px;
 }
