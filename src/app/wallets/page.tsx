@@ -73,14 +73,14 @@ export default function WalletsPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[22px] lg:text-2xl font-black text-pine-950 tracking-tight">My Wallets</h1>
+          <h1 className="text-[22px] lg:text-2xl font-black text-ink tracking-tight">My Wallets</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">Every peso across your e-wallets, banks and pocket cash — one ledger.</p>
         </div>
         <div className="flex gap-2">
-          <button onClick={() => openQuickAdd("transfer")} className="flex items-center gap-1.5 rounded-2xl border border-pine-900/20 bg-white px-3.5 py-2.5 text-[11.5px] font-bold text-pine-900 hover:border-pine-700 transition-colors">
+          <button onClick={() => openQuickAdd("transfer")} className="flex items-center gap-1.5 rounded-2xl border border-white/20 bg-pine-900 px-3.5 py-2.5 text-[11.5px] font-bold text-ink hover:border-white/25 transition-colors">
             <RefreshCw size={14} /> Transfer
           </button>
-          <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors shadow-lg shadow-pine-900/20">
+          <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors shadow-lg shadow-black/40">
             <Link2 size={14} strokeWidth={2.5} /> Link Wallet
           </button>
         </div>
@@ -89,14 +89,14 @@ export default function WalletsPage() {
       {/* Summary strip */}
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {[
-          { label: "E-Wallets", value: totals.ewallet, icon: Smartphone, tint: "text-sky-600 bg-sky-50" },
-          { label: "Cash on Hand", value: totals.cash, icon: Banknote, tint: "text-amber-600 bg-amber-50" },
-          { label: "Banks", value: totals.bank, icon: Landmark, tint: "text-indigo-600 bg-indigo-50" },
+          { label: "E-Wallets", value: totals.ewallet, icon: Smartphone, tint: "text-sky-300 bg-sky-400/10" },
+          { label: "Cash on Hand", value: totals.cash, icon: Banknote, tint: "text-amber-400 bg-amber-400/10" },
+          { label: "Banks", value: totals.bank, icon: Landmark, tint: "text-indigo-300 bg-indigo-400/10" },
         ].map(({ label, value, icon: Icon, tint }) => (
           <Card key={label} className="p-3 sm:p-4">
             <span className={cx("inline-flex w-8 h-8 rounded-xl items-center justify-center", tint)}><Icon size={16} /></span>
             <p className="mt-2 text-[8.5px] sm:text-[9px] uppercase tracking-[0.16em] font-bold text-ink-muted leading-tight">{label}</p>
-            <p className="text-sm sm:text-lg font-black tabular-nums text-pine-950 leading-tight mt-0.5">{fmtPHP0(value)}</p>
+            <p className="text-sm sm:text-lg font-black tabular-nums text-ink leading-tight mt-0.5">{fmtPHP0(value)}</p>
           </Card>
         ))}
       </div>
@@ -132,32 +132,32 @@ export default function WalletsPage() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <p className="font-extrabold text-pine-950 text-[13px] truncate">{w.name}</p>
-                        {w.linked && <ShieldCheck size={13} className="text-emerald-600 shrink-0" aria-label="Securely linked" />}
+                        <p className="font-extrabold text-ink text-[13px] truncate">{w.name}</p>
+                        {w.linked && <ShieldCheck size={13} className="text-emerald-400 shrink-0" aria-label="Securely linked" />}
                       </div>
                       <p className="text-[10px] text-ink-muted truncate mt-0.5">
                         {w.linked
                           ? <>{w.maskedNumber ? `${w.maskedNumber} · ` : ""}{timeAgo(w.lastSync)}</>
                           : "Manual tracking"}
                       </p>
-                      <p className="text-xl font-black tabular-nums text-pine-950 mt-2 leading-none">{fmtPHP(bal)}</p>
+                      <p className="text-xl font-black tabular-nums text-ink mt-2 leading-none">{fmtPHP(bal)}</p>
                     </div>
                   </div>
-                  <div className="flex items-center justify-end gap-1 mt-3 pt-3 border-t border-pine-900/[0.07]">
+                  <div className="flex items-center justify-end gap-1 mt-3 pt-3 border-t border-white/[0.07]">
                     {w.linked && (
                       <button
                         onClick={() => handleSync(w.id, w.name)}
-                        className="flex items-center gap-1 text-[10px] font-bold text-pine-700 hover:text-pine-900 px-2 py-1.5 rounded-lg hover:bg-pine-900/5 transition-colors disabled:opacity-60"
+                        className="flex items-center gap-1 text-[10px] font-bold text-ink-muted hover:text-ink px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors disabled:opacity-60"
                         disabled={syncing}
                       >
                         <RefreshCw size={12} className={syncing ? "animate-spin" : ""} />
                         {syncing ? "Syncing…" : "Sync"}
                       </button>
                     )}
-                    <button onClick={() => setEditing(w)} aria-label={`Edit ${w.name}`} className="p-2 rounded-lg text-pine-800 hover:bg-pine-900/5 transition-colors">
+                    <button onClick={() => setEditing(w)} aria-label={`Edit ${w.name}`} className="p-2 rounded-lg text-ink hover:bg-white/5 transition-colors">
                       <Pencil size={14} />
                     </button>
-                    <button onClick={() => setDeleting(w)} aria-label={`Delete ${w.name}`} className="p-2 rounded-lg text-rose-500 hover:bg-rose-50 transition-colors">
+                    <button onClick={() => setDeleting(w)} aria-label={`Delete ${w.name}`} className="p-2 rounded-lg text-rose-400 hover:bg-rose-400/10 transition-colors">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -175,12 +175,12 @@ export default function WalletsPage() {
 
       {/* Delete confirm */}
       <Modal open={!!deleting} onClose={() => setDeleting(null)} title="Remove wallet">
-        <p className="text-sm text-pine-950">Remove <b>{deleting?.name}</b> and its transaction history from this device? This cannot be undone.</p>
+        <p className="text-sm text-ink">Remove <b>{deleting?.name}</b> and its transaction history from this device? This cannot be undone.</p>
         <div className="flex gap-2 mt-4">
-          <button onClick={() => setDeleting(null)} className="flex-1 rounded-2xl border border-pine-900/20 py-3 text-xs font-bold text-pine-900">Cancel</button>
+          <button onClick={() => setDeleting(null)} className="flex-1 rounded-2xl border border-white/20 py-3 text-xs font-bold text-ink">Cancel</button>
           <button
             onClick={() => { if (deleting) { deleteWallet(deleting.id); toast(`${deleting.name} removed`); } setDeleting(null); }}
-            className="flex-1 rounded-2xl bg-rose-600 text-white py-3 text-xs font-bold hover:bg-rose-700"
+            className="flex-1 rounded-2xl bg-danger text-white py-3 text-xs font-bold hover:bg-[#C8503F]"
           >
             Remove
           </button>
@@ -212,7 +212,7 @@ export default function WalletsPage() {
 
       <button
         onClick={() => setCustomOpen(true)}
-        className="fixed z-30 bottom-24 lg:bottom-8 right-4 sm:right-8 flex items-center gap-2 rounded-2xl bg-white border border-pine-900/15 shadow-xl px-4 py-2.5 text-[11px] font-bold text-pine-900 hover:border-pine-700 transition-all"
+        className="fixed z-30 bottom-24 lg:bottom-8 right-4 sm:right-8 flex items-center gap-2 rounded-2xl bg-pine-900 border border-white/15 shadow-xl px-4 py-2.5 text-[11px] font-bold text-ink hover:border-white/25 transition-all"
       >
         <Plus size={14} strokeWidth={3} /> Add custom wallet
       </button>
@@ -238,7 +238,7 @@ function WalletFormModal({
   const [error, setError] = useState("");
 
   const iconKeys = Object.keys(WALLET_ICONS);
-  const inputCls = "w-full rounded-xl border border-pine-900/15 bg-white px-3 py-2.5 text-sm outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20";
+  const inputCls = "w-full rounded-xl border border-white/15 bg-pine-900 px-3 py-2.5 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent/25";
 
   return (
     <Modal open onClose={onClose} title={title}>
@@ -251,7 +251,7 @@ function WalletFormModal({
           <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Type</label>
           <div className="grid grid-cols-3 gap-1.5 mt-1">
             {([["ewallet", "E-Wallet", Smartphone], ["cash", "Cash", Banknote], ["bank", "Bank", Landmark]] as const).map(([val, label, Icon]) => (
-              <button key={val} onClick={() => setType(val)} className={cx("flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-[11px] font-bold transition-all", type === val ? "border-pine-700 bg-pine-900 text-accent-bright" : "border-pine-900/15 text-pine-900")}>
+              <button key={val} onClick={() => setType(val)} className={cx("flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-[11px] font-bold transition-all", type === val ? "border-pine-700 bg-pine-900 text-accent-bright" : "border-white/15 text-ink")}>
                 <Icon size={14} /> {label}
               </button>
             ))}
@@ -271,7 +271,7 @@ function WalletFormModal({
           <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Color</label>
           <div className="flex flex-wrap gap-2 mt-1.5">
             {COLOR_CHOICES.map((c) => (
-              <button key={c} onClick={() => setColor(c)} aria-label={`Color ${c}`} className={cx("w-8 h-8 rounded-full flex items-center justify-center transition-transform", color === c ? "ring-2 ring-offset-2 ring-pine-900 scale-110" : "")} style={{ backgroundColor: c }}>
+              <button key={c} onClick={() => setColor(c)} aria-label={`Color ${c}`} className={cx("w-8 h-8 rounded-full flex items-center justify-center transition-transform", color === c ? "ring-2 ring-offset-2 ring-white/20 scale-110" : "")} style={{ backgroundColor: c }}>
                 {color === c && <Check size={14} className="text-white" strokeWidth={3.5} />}
               </button>
             ))}
@@ -283,14 +283,14 @@ function WalletFormModal({
             {iconKeys.map((k) => {
               const Icon = WALLET_ICONS[k];
               return (
-                <button key={k} onClick={() => setIcon(k)} aria-label={k} className={cx("w-9 h-9 rounded-xl flex items-center justify-center border transition-all", icon === k ? "border-pine-700 bg-pine-900 text-accent-bright" : "border-pine-900/15 text-pine-800")}>
+                <button key={k} onClick={() => setIcon(k)} aria-label={k} className={cx("w-9 h-9 rounded-xl flex items-center justify-center border transition-all", icon === k ? "border-pine-700 bg-pine-900 text-accent-bright" : "border-white/15 text-ink")}>
                   <Icon size={17} />
                 </button>
               );
             })}
           </div>
         </div>
-        {error && <p className="text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">{error}</p>}
+        {error && <p className="text-xs font-semibold text-rose-400 bg-rose-400/10 border border-rose-400/40/25 rounded-xl px-3 py-2">{error}</p>}
         <button
           onClick={() => {
             const amount = parseFloat(bal.replace(/,/g, "")) || 0;
@@ -370,15 +370,15 @@ function LinkWalletModal({
     <Modal open={open} onClose={onClose} title="Link an E-Wallet or Bank">
       {stage === "idle" ? (
         <div className="space-y-3">
-          <div className="flex items-start gap-2 rounded-2xl bg-sky-50 border border-sky-200 px-3 py-2.5 text-[10.5px] text-sky-900 leading-snug">
-            <ShieldCheck size={15} className="shrink-0 mt-0.5 text-sky-600" />
+          <div className="flex items-start gap-2 rounded-2xl bg-sky-400/10 border border-sky-400/25 px-3 py-2.5 text-[10.5px] text-sky-200 leading-snug">
+            <ShieldCheck size={15} className="shrink-0 mt-0.5 text-sky-300" />
             <span>iBadyet requests <b>read-only</b> access. We never see or store your MPIN/password, and funds can never move without your approval.</span>
           </div>
 
           <div>
             <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Provider</label>
             <div className="relative mt-1">
-              <select value={provider.name} onChange={(e) => setProvider(PROVIDERS.find((p) => p.name === e.target.value) ?? PROVIDERS[0])} className="w-full appearance-none rounded-xl border border-pine-900/15 bg-white px-3 py-2.5 text-sm font-semibold outline-none focus:border-pine-700">
+              <select value={provider.name} onChange={(e) => setProvider(PROVIDERS.find((p) => p.name === e.target.value) ?? PROVIDERS[0])} className="w-full appearance-none rounded-xl border border-white/15 bg-pine-900 px-3 py-2.5 text-sm font-semibold outline-none focus:border-accent">
                 {PROVIDERS.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
               </select>
               <ChevronDown size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" />
@@ -389,11 +389,11 @@ function LinkWalletModal({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">{provider.type === "bank" ? "Account number" : "Mobile number"}</label>
-              <input value={number} onChange={(e) => setNumber(e.target.value)} inputMode="numeric" placeholder={provider.type === "bank" ? "0123456789" : "09XX XXX XXXX"} className="w-full mt-1 rounded-xl border border-pine-900/15 bg-white px-3 py-2.5 text-sm tabular-nums outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20" />
+              <input value={number} onChange={(e) => setNumber(e.target.value)} inputMode="numeric" placeholder={provider.type === "bank" ? "0123456789" : "09XX XXX XXXX"} className="w-full mt-1 rounded-xl border border-white/15 bg-pine-900 px-3 py-2.5 text-sm tabular-nums outline-none focus:border-accent focus:ring-2 focus:ring-accent/25" />
             </div>
             <div>
               <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Current balance (₱)</label>
-              <input value={balance} onChange={(e) => setBalance(e.target.value)} inputMode="decimal" placeholder="0.00" className="w-full mt-1 rounded-xl border border-pine-900/15 bg-white px-3 py-2.5 text-sm tabular-nums outline-none focus:border-pine-700 focus:ring-2 focus:ring-pine-700/20" />
+              <input value={balance} onChange={(e) => setBalance(e.target.value)} inputMode="decimal" placeholder="0.00" className="w-full mt-1 rounded-xl border border-white/15 bg-pine-900 px-3 py-2.5 text-sm tabular-nums outline-none focus:border-accent focus:ring-2 focus:ring-accent/25" />
             </div>
           </div>
 
@@ -408,15 +408,15 @@ function LinkWalletModal({
       ) : (
         <div className="py-6 flex flex-col items-center text-center">
           <span className="relative flex items-center justify-center w-20 h-20">
-            <span className="absolute inset-0 rounded-full border-4 border-pine-900/10" />
+            <span className="absolute inset-0 rounded-full border-4 border-white/10" />
             <span className="absolute inset-0 rounded-full border-4 border-transparent border-t-pine-800 animate-spin" />
-            <Loader2 size={26} className="text-pine-800 animate-pulse" />
+            <Loader2 size={26} className="text-ink animate-pulse" />
           </span>
-          <p className="mt-4 text-sm font-bold text-pine-950">{steps[step]}</p>
+          <p className="mt-4 text-sm font-bold text-ink">{steps[step]}</p>
           <p className="mt-1 text-[10.5px] text-ink-muted">Establishing encrypted, read-only link with {provider.name}…</p>
           <div className="mt-4 flex gap-1.5">
             {steps.map((_, i) => (
-              <span key={i} className={cx("h-1.5 rounded-full transition-all", i <= step ? "w-6 bg-pine-800" : "w-3 bg-pine-900/15")} />
+              <span key={i} className={cx("h-1.5 rounded-full transition-all", i <= step ? "w-6 bg-pine-800" : "w-3 bg-white/15")} />
             ))}
           </div>
         </div>

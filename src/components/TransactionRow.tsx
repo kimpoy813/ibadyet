@@ -25,7 +25,7 @@ export default function TransactionRow({
   return (
     <button
       onClick={() => onEdit?.(tx)}
-      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-pine-900/[0.04] active:bg-pine-900/[0.06] transition-colors text-left group"
+      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-white/[0.04] active:bg-white/[0.06] transition-colors text-left group"
       aria-label={`Edit transaction ${cat.name}`}
     >
       <span
@@ -35,7 +35,7 @@ export default function TransactionRow({
         <Icon size={18} strokeWidth={2} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[13px] font-semibold text-pine-950 truncate leading-tight">
+        <span className="block text-[13px] font-semibold text-ink truncate leading-tight">
           {tx.merchant || cat.name}
         </span>
         <span className="block text-[10.5px] text-ink-muted truncate mt-0.5">
@@ -54,7 +54,7 @@ export default function TransactionRow({
         </span>
         <span className={cx(
           "hidden sm:flex w-5 h-5 items-center justify-center rounded-full",
-          isIncome ? "bg-accent/10 text-accent" : isTransfer ? "bg-pine-900/5 text-pine-800" : "bg-[#B3392E]/10 text-[#B3392E]"
+          isIncome ? "bg-accent/10 text-accent" : isTransfer ? "bg-white/5 text-ink" : "bg-[#E0634F]/10 text-[#E0634F]"
         )}>
           {isIncome ? <ArrowDownLeft size={12} strokeWidth={2.5} /> : isTransfer ? <ArrowLeftRight size={11} strokeWidth={2.5} /> : <ArrowUpRight size={12} strokeWidth={2.5} />}
         </span>

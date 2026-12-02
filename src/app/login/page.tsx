@@ -20,7 +20,7 @@ function LoginForm() {
   const [busy, setBusy] = useState(false);
 
   const inputCls =
-    "w-full rounded-xl border border-ink/10 bg-white pl-10 pr-3 py-3 text-sm outline-none placeholder:text-ink-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/20 transition";
+    "w-full rounded-xl border border-white/10 bg-pine-900 pl-10 pr-3 py-3 text-sm outline-none placeholder:text-ink-muted/60 focus:border-accent focus:ring-2 focus:ring-accent/20 transition";
 
   const submit = async () => {
     setError("");
@@ -100,7 +100,7 @@ function LoginForm() {
           </p>
 
           {/* Tabs */}
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-ink/[0.05] mt-6" role="tablist">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-white/[0.05] mt-6" role="tablist">
             {(["signin", "signup"] as const).map((t) => (
               <button
                 key={t}
@@ -109,7 +109,7 @@ function LoginForm() {
                 onClick={() => { setTab(t); setError(""); }}
                 className={cx(
                   "py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all",
-                  tab === t ? "bg-white text-ink shadow-sm" : "text-ink-muted hover:text-ink"
+                  tab === t ? "bg-pine-800 text-white shadow-sm" : "text-ink-muted hover:text-ink"
                 )}
               >
                 {t === "signin" ? "Sign in" : "Create account"}
@@ -143,13 +143,13 @@ function LoginForm() {
             </div>
 
             {error && (
-              <p role="alert" className="text-xs font-semibold text-[#B3392E] bg-[#B3392E]/10 border border-[#B3392E]/20 rounded-xl px-3 py-2.5">{error}</p>
+              <p role="alert" className="text-xs font-semibold text-[#E0634F] bg-[#E0634F]/10 border border-[#E0634F]/20 rounded-xl px-3 py-2.5">{error}</p>
             )}
 
             <button
               onClick={submit}
               disabled={busy}
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-pine-950 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-900 disabled:opacity-60 transition-all active:scale-[0.99]"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-accent text-white font-bold text-sm py-3.5 hover:bg-[#12836F] disabled:opacity-60 transition-all active:scale-[0.99] shadow-[0_8px_24px_-8px_rgba(15,118,110,0.55)]"
             >
               {busy ? <Loader2 size={17} className="animate-spin" /> : <>{tab === "signin" ? "Sign in" : "Create account"} <ArrowRight size={16} strokeWidth={2.5} /></>}
             </button>
