@@ -1,0 +1,13 @@
+{
+  "name": "iBadyet — Personal Budgeting",
+  "short_name": "iBadyet",
+  "description": "Connect your e-wallets and cash on hand, budget every peso, track bills and savings goals.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c2b23",
+  "theme_color": "#0c2b23",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

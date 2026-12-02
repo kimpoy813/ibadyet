@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pine-950: #0c2b23;
+  --color-pine-900: #123f31;
+  --color-pine-800: #17493a;
+  --color-pine-700: #1f5947;
+  --color-pine-600: #2a6b54;
+  --color-limey: #d4f565;
+  --color-cream: #f6f5ec;
+  --color-ink: #152420;
+  --color-ink-muted: #627168;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-cream);
+  background-image: radial-gradient(rgba(18, 63, 49, 0.055) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--color-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: var(--color-limey);
+  color: var(--color-pine-950);
+}
+
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: rgba(18, 63, 49, 0.25); border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+input, select, textarea {
+  font-family: inherit;
+}
+
+/* hide number input spinners for the amount field */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pine-700);
+  outline-offset: 2px;
+}
