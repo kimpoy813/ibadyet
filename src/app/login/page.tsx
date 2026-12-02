@@ -2,14 +2,13 @@
 
 import { Suspense, useState } from "react";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   Mail, Lock, User, ArrowRight, Loader2, ShieldCheck, Wallet, PieChart, Cloud,
 } from "lucide-react";
 import { cx } from "@/lib/utils";
 
 function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const next = searchParams.get("next") || "/";
 
@@ -37,8 +36,8 @@ function LoginForm() {
         setError(data?.error ?? "Something went wrong. Try again.");
         return;
       }
-      router.replace(next);
-      router.refresh();
+      // Full navigation: the account store hydrates on mount, so reload into the app.
+      window.location.assign(next);
     } catch {
       setError("Network error — check your connection and try again.");
     } finally {
