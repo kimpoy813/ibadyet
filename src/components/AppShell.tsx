@@ -34,6 +34,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { mounted, totalBalance, openQuickAdd, quickAdd, closeQuickAdd, toasts } = useStore();
 
+  // The login screen is standalone — never gate it on the session hydrate.
+  if (pathname === "/login") return <>{children}</>;
+
   if (!mounted) {
     return (
       <div className="min-h-dvh bg-pine-950 flex flex-col items-center justify-center gap-4">

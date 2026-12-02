@@ -107,6 +107,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       try {
         const meRes = await fetch("/api/auth/me", { cache: "no-store" });
         if (meRes.status === 401) {
+          // Never hard-redirect from the login page itself (infinite reload).
+          if (window.location.pathname.startsWith("/login")) {
+            setUser(null);
+            setSyncStatus("local");
+            setMounted(true);
+            return;
+          }
           window.location.replace("/login");
           return;
         }
