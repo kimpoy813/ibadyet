@@ -52,6 +52,7 @@ interface Store {
 
   // actions
   addTransaction: (tx: Omit<Transaction, "id" | "createdAt">) => void;
+  addTransactionsBulk: (txs: Array<Omit<Transaction, "id" | "createdAt">>) => void;
   updateTransaction: (id: string, patch: Partial<Transaction>) => void;
   deleteTransaction: (id: string) => void;
 
@@ -227,7 +228,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const updateTransaction = useCallback((id: string, patch: Partial<Transaction>) => {
+  const addTransactionsBulk = useCallback((txs: Array<Omit<Transaction, "id" | "createdAt">>) => {
+    if (txs.length === 0) return;
+    setState((s) => ({
+      ...s,
+      transactions: [
+        ...s.transactions,
+        ...txs.map((tx) => ({ ...tx, id: uid("tx"), createdAt: new Date().toISOString() })),
+      ],
+    }));
+  }, []);
+
+    const updateTransaction = useCallback((id: string, patch: Partial<Transaction>) => {
     setState((s) => {
       const prevTx = s.transactions.find((t) => t.id === id);
       if (!prevTx) return s;
@@ -399,7 +411,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const value: Store = {
     state, mounted, user, syncStatus, signOut, deleteAccount, balances, totalBalance, cashOnHand,
     quickAdd, openQuickAdd, closeQuickAdd, toast, toasts,
-    addTransaction, updateTransaction, deleteTransaction,
+    addTransaction, addTransactionsBulk, updateTransaction, deleteTransaction,
     addWallet, updateWallet, deleteWallet, syncWallet,
     setBudget, deleteBudget,
     addGoal, updateGoal, deleteGoal, contributeGoal,

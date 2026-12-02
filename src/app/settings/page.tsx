@@ -9,6 +9,7 @@ import { useStore } from "@/lib/store";
 import Link from "next/link";
 import { downloadCSV, transactionsToCSV } from "@/lib/utils";
 import { Card, Modal, SectionHeader } from "@/components/ui";
+import { ImportCard } from "@/components/import-tools";
 
 export default function SettingsPage() {
   const { state, resetDemoData, clearAllData, toast, user, syncStatus, signOut, deleteAccount } = useStore();
@@ -83,6 +84,12 @@ export default function SettingsPage() {
       </Card>
 
       {/* Data management */}
+      {/* Import real statements / SMS receipts */}
+      <Card className="p-4 sm:p-5">
+        <SectionHeader title="Bring in real data" />
+        <ImportCard />
+      </Card>
+
       <Card className="p-4 sm:p-5">
         <SectionHeader title="Your data" />
         <div className="space-y-2">
