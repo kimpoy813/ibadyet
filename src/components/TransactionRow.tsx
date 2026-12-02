@@ -47,14 +47,14 @@ export default function TransactionRow({
         <span
           className={cx(
             "text-[13px] font-bold tabular-nums",
-            isIncome ? "text-emerald-600" : isTransfer ? "text-sky-700" : "text-pine-950"
+            isIncome ? "text-accent" : isTransfer ? "text-ink-muted" : "text-ink"
           )}
         >
           {isIncome ? "+" : isTransfer ? "" : "−"}{fmtPHP(tx.amount)}
         </span>
         <span className={cx(
           "hidden sm:flex w-5 h-5 items-center justify-center rounded-full",
-          isIncome ? "bg-emerald-50 text-emerald-600" : isTransfer ? "bg-sky-50 text-sky-700" : "bg-rose-50 text-rose-500"
+          isIncome ? "bg-accent/10 text-accent" : isTransfer ? "bg-pine-900/5 text-pine-800" : "bg-[#B3392E]/10 text-[#B3392E]"
         )}>
           {isIncome ? <ArrowDownLeft size={12} strokeWidth={2.5} /> : isTransfer ? <ArrowLeftRight size={11} strokeWidth={2.5} /> : <ArrowUpRight size={12} strokeWidth={2.5} />}
         </span>

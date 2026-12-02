@@ -81,13 +81,11 @@ export default function Dashboard() {
       </div>
 
       {/* Hero balance card */}
-      <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-pine-800 via-pine-900 to-pine-950 text-white p-5 sm:p-6 shadow-xl shadow-pine-900/25 border border-pine-700/50">
-        <div aria-hidden className="absolute -top-20 -right-16 w-64 h-64 rounded-full bg-limey/10 blur-3xl" />
-        <div aria-hidden className="absolute -bottom-24 -left-10 w-56 h-56 rounded-full bg-emerald-400/10 blur-3xl" />
+      <div className="relative overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-pine-900 to-pine-950 text-white p-5 sm:p-6 shadow-[0_18px_40px_-24px_rgba(20,24,27,0.7)] border border-white/[0.06]">
         <div className="relative">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[10px] uppercase tracking-[0.22em] font-bold text-limey/90">Total Balance</p>
-            <PiggyBank size={18} className="text-limey/80" />
+            <p className="text-[10px] uppercase tracking-[0.22em] font-bold text-accent-bright/90">Total Balance</p>
+            <PiggyBank size={18} className="text-accent-bright/80" />
           </div>
           <p className="mt-1.5 text-[34px] sm:text-4xl leading-none font-black tabular-nums tracking-tight">
             {fmtPHP(totalBalance)}
@@ -103,15 +101,15 @@ export default function Dashboard() {
 
           <div className="mt-4 grid grid-cols-3 divide-x divide-white/10 rounded-2xl bg-black/25 border border-white/10 overflow-hidden">
             <div className="px-3 py-2.5">
-              <p className="text-[8.5px] uppercase tracking-wider text-emerald-300/90 font-bold flex items-center gap-1"><ArrowDownLeft size={10} /> Income</p>
+              <p className="text-[8.5px] uppercase tracking-wider text-accent-bright/90 font-bold flex items-center gap-1"><ArrowDownLeft size={10} /> Income</p>
               <p className="text-[13px] sm:text-sm font-extrabold tabular-nums mt-0.5">{fmtPHP0(income)}</p>
             </div>
             <div className="px-3 py-2.5">
-              <p className="text-[8.5px] uppercase tracking-wider text-rose-300/90 font-bold flex items-center gap-1"><ArrowUpRight size={10} /> Expenses</p>
+              <p className="text-[8.5px] uppercase tracking-wider text-[#E0A197] font-bold flex items-center gap-1"><ArrowUpRight size={10} /> Expenses</p>
               <p className="text-[13px] sm:text-sm font-extrabold tabular-nums mt-0.5">{fmtPHP0(expense)}</p>
             </div>
             <div className="px-3 py-2.5">
-              <p className="text-[8.5px] uppercase tracking-wider text-limey/90 font-bold flex items-center gap-1"><TrendingUp size={10} /> Saved</p>
+              <p className="text-[8.5px] uppercase tracking-wider text-accent-bright/90 font-bold flex items-center gap-1"><TrendingUp size={10} /> Saved</p>
               <p className="text-[13px] sm:text-sm font-extrabold tabular-nums mt-0.5">{savingRate}% <span className="text-[9px] text-white/50 font-semibold">rate</span></p>
             </div>
           </div>
@@ -119,14 +117,14 @@ export default function Dashboard() {
           {/* Quick actions */}
           <div className="mt-4 grid grid-cols-3 gap-2">
             {[
-              { label: "Expense", type: "expense" as const, icon: ArrowUpRight, cls: "bg-rose-400/15 text-rose-200 border-rose-300/20 hover:bg-rose-400/25" },
-              { label: "Income", type: "income" as const, icon: ArrowDownLeft, cls: "bg-emerald-400/15 text-emerald-200 border-emerald-300/20 hover:bg-emerald-400/25" },
-              { label: "Transfer", type: "transfer" as const, icon: ArrowLeftRight, cls: "bg-sky-400/15 text-sky-200 border-sky-300/20 hover:bg-sky-400/25" },
-            ].map(({ label, type, icon: Icon, cls }) => (
+              { label: "Expense", type: "expense" as const, icon: ArrowUpRight },
+              { label: "Income", type: "income" as const, icon: ArrowDownLeft },
+              { label: "Transfer", type: "transfer" as const, icon: ArrowLeftRight },
+            ].map(({ label, type, icon: Icon }) => (
               <button
                 key={label}
                 onClick={() => openQuickAdd(type)}
-                className={cx("flex items-center justify-center gap-1.5 rounded-2xl border py-2.5 text-[11px] font-bold transition-all active:scale-[0.97]", cls)}
+                className="flex items-center justify-center gap-1.5 rounded-2xl border border-white/[0.12] bg-white/[0.05] hover:bg-white/[0.09] py-2.5 text-[11px] font-bold text-white/90 transition-all active:scale-[0.97]"
               >
                 <Icon size={14} strokeWidth={2.5} /> {label}
               </button>
@@ -241,12 +239,12 @@ export default function Dashboard() {
 
         {/* Insights + goals */}
         <div className="lg:col-span-2 space-y-5">
-          <Card className="p-4 sm:p-5 bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200/60">
+          <Card className="p-4 sm:p-5">
             <SectionHeader title="Insights" />
-            <ul className="space-y-2.5 text-[11.5px] leading-snug text-amber-950">
+            <ul className="space-y-2.5 text-[11.5px] leading-snug text-ink">
               {topCat && (
                 <li className="flex gap-2">
-                  <Flame size={14} className="shrink-0 mt-0.5 text-orange-500" />
+                  <Flame size={14} className="shrink-0 mt-0.5 text-accent" />
                   <span><b>{topCat.name}</b> is your biggest spend this month — {fmtPHP0(spend[0].total)} ({topPct}% of expenses).</span>
                 </li>
               )}

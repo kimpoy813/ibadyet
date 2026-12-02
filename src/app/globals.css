@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-pine-950: #0c2b23;
-  --color-pine-900: #123f31;
-  --color-pine-800: #17493a;
-  --color-pine-700: #1f5947;
-  --color-pine-600: #2a6b54;
-  --color-limey: #d4f565;
-  --color-cream: #f6f5ec;
-  --color-ink: #152420;
-  --color-ink-muted: #627168;
+  /* Minimal Slate Mono — near-black slate panels, one deep teal accent */
+  --color-pine-950: #14181B;
+  --color-pine-900: #1B2126;
+  --color-pine-800: #232B32;
+  --color-pine-700: #2E3941;
+  --color-pine-600: #3D4954;
+  --color-accent: #0F766E;
+  --color-accent-bright: #8FD8C8;
+  --color-cream: #F3F4F3;
+  --color-ink: #191D20;
+  --color-ink-muted: #646C72;
+  --color-danger: #B3392E;
 }
 
 html {
@@ -18,20 +21,18 @@ html {
 
 body {
   background-color: var(--color-cream);
-  background-image: radial-gradient(rgba(18, 63, 49, 0.055) 1px, transparent 1px);
-  background-size: 22px 22px;
   color: var(--color-ink);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 ::selection {
-  background: var(--color-limey);
-  color: var(--color-pine-950);
+  background: var(--color-accent);
+  color: #ffffff;
 }
 
 *::-webkit-scrollbar { width: 6px; height: 6px; }
-*::-webkit-scrollbar-thumb { background: rgba(18, 63, 49, 0.25); border-radius: 999px; }
+*::-webkit-scrollbar-thumb { background: rgba(20, 24, 27, 0.22); border-radius: 999px; }
 *::-webkit-scrollbar-track { background: transparent; }
 
 @keyframes fadeIn {
@@ -48,7 +49,6 @@ input, select, textarea {
   font-family: inherit;
 }
 
-/* hide number input spinners for the amount field */
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -56,6 +56,6 @@ input[type="number"]::-webkit-inner-spin-button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-pine-700);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }

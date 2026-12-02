@@ -27,18 +27,18 @@ export default function GoalsPage() {
           <h1 className="text-[22px] lg:text-2xl font-black text-pine-950 tracking-tight">Savings Goals</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">Save with purpose — every peso parked here has a name and a date.</p>
         </div>
-        <button onClick={() => setAddOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-limey px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors">
+        <button onClick={() => setAddOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors">
           <Plus size={14} strokeWidth={3} /> New Goal
         </button>
       </div>
 
       {/* Overview */}
       <Card className="p-4 sm:p-5 flex items-center gap-4 bg-gradient-to-br from-pine-900 to-pine-950 text-white border-pine-800">
-        <span className="w-14 h-14 rounded-2xl bg-limey/15 flex items-center justify-center shrink-0">
-          <Target size={26} className="text-limey" />
+        <span className="w-14 h-14 rounded-2xl bg-accent-bright/10 flex items-center justify-center shrink-0">
+          <Target size={26} className="text-accent-bright" />
         </span>
         <div className="flex-1 min-w-0">
-          <p className="text-[9px] uppercase tracking-[0.22em] text-limey/90 font-bold">Total parked</p>
+          <p className="text-[9px] uppercase tracking-[0.22em] text-accent-bright/90 font-bold">Total parked</p>
           <p className="text-2xl font-black tabular-nums leading-tight">{fmtPHP0(totalSaved)} <span className="text-xs text-white/50 font-bold">of {fmtPHP0(totalTarget)}</span></p>
           <ProgressBar pct={totalTarget > 0 ? (totalSaved / totalTarget) * 100 : 0} tone="lime" className="mt-2 bg-white/15" />
         </div>
@@ -50,7 +50,7 @@ export default function GoalsPage() {
           title="No goals yet"
           hint="Name your next big purchase — emergency fund, appliance, travel — and start dripping money into it."
           action={
-            <button onClick={() => setAddOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-limey px-4 py-2.5 text-xs font-black">
+            <button onClick={() => setAddOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-xs font-black">
               <Plus size={14} strokeWidth={3} /> Create a goal
             </button>
           }
@@ -89,7 +89,7 @@ export default function GoalsPage() {
                   <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-pine-900/[0.06]">
                     <button
                       onClick={() => setContributing(g.id)}
-                      className="flex items-center gap-1.5 rounded-xl bg-pine-900 text-limey text-[10.5px] font-black px-3 py-2 hover:bg-pine-800 transition-colors"
+                      className="flex items-center gap-1.5 rounded-xl bg-pine-900 text-accent-bright text-[10.5px] font-black px-3 py-2 hover:bg-pine-800 transition-colors"
                     >
                       <HandCoins size={13} /> Add money
                     </button>
@@ -179,7 +179,7 @@ function ContributeModal({ goalId, onClose }: { goalId: string; onClose: () => v
             toast(`₱${val.toLocaleString()} moved to ${goal.name}`);
             onClose();
           }}
-          className="w-full rounded-2xl bg-pine-900 text-limey font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
         >
           Confirm contribution
         </button>
@@ -215,7 +215,7 @@ function GoalFormModal({
           <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Icon</label>
           <div className="flex flex-wrap gap-1.5 mt-1.5">
             {EMOJIS.map((e) => (
-              <button key={e} onClick={() => setEmoji(e)} className={cx("w-10 h-10 rounded-xl text-xl flex items-center justify-center transition-all", emoji === e ? "bg-pine-900 ring-2 ring-limey scale-110" : "bg-pine-900/5 hover:bg-pine-900/10")}>{e}</button>
+              <button key={e} onClick={() => setEmoji(e)} className={cx("w-10 h-10 rounded-xl text-xl flex items-center justify-center transition-all", emoji === e ? "bg-pine-900 ring-2 ring-accent scale-110" : "bg-pine-900/5 hover:bg-pine-900/10")}>{e}</button>
             ))}
           </div>
         </div>
@@ -244,7 +244,7 @@ function GoalFormModal({
             if (!name.trim() || !Number.isFinite(val) || val <= 0) { setError("Name the goal and set a target above zero."); return; }
             onSubmit({ name: name.trim(), emoji, color, target: Math.round(val * 100) / 100, deadline: deadline || null });
           }}
-          className="w-full rounded-2xl bg-pine-900 text-limey font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
         >
           {goal ? "Save changes" : "Create goal"}
         </button>

@@ -40,7 +40,7 @@ export default function BillsPage() {
           <h1 className="text-[22px] lg:text-2xl font-black text-pine-950 tracking-tight">Bills &amp; Dues</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">{monthLabel(mk)} · recurring payments, paid straight from the right wallet.</p>
         </div>
-        <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-limey px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors">
+        <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors">
           <Plus size={14} strokeWidth={3} /> Add Bill
         </button>
       </div>
@@ -67,7 +67,7 @@ export default function BillsPage() {
           title="No recurring bills yet"
           hint="Add rent, Meralco, internet, Netflix — anything that bills you on a schedule — and never get surprised again."
           action={
-            <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-limey px-4 py-2.5 text-xs font-black">
+            <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-xs font-black">
               <Plus size={14} strokeWidth={3} /> Add your first bill
             </button>
           }
@@ -107,7 +107,7 @@ export default function BillsPage() {
                   ) : (
                     <button
                       onClick={() => { payBill(b.id); toast(`${b.name} paid from ${wallet?.name ?? "wallet"}`); }}
-                      className="mt-1 inline-flex items-center gap-1 rounded-lg bg-pine-900 text-limey text-[9.5px] font-black px-2.5 py-1.5 hover:bg-pine-800 transition-colors"
+                      className="mt-1 inline-flex items-center gap-1 rounded-lg bg-pine-900 text-accent-bright text-[9.5px] font-black px-2.5 py-1.5 hover:bg-pine-800 transition-colors"
                     >
                       <Check size={10} strokeWidth={4} /> Pay now
                     </button>
@@ -219,7 +219,7 @@ function BillFormModal({
             if (!Number.isInteger(day) || day < 1 || day > 31) { setError("Due day must be between 1 and 31."); return; }
             onSubmit({ name: name.trim(), amount: Math.round(val * 100) / 100, categoryId, dueDay: day, walletId: walletId || undefined, autopay });
           }}
-          className="w-full rounded-2xl bg-pine-900 text-limey font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
         >
           {bill ? "Save changes" : "Add bill"}
         </button>

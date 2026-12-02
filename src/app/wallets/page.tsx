@@ -80,7 +80,7 @@ export default function WalletsPage() {
           <button onClick={() => openQuickAdd("transfer")} className="flex items-center gap-1.5 rounded-2xl border border-pine-900/20 bg-white px-3.5 py-2.5 text-[11.5px] font-bold text-pine-900 hover:border-pine-700 transition-colors">
             <RefreshCw size={14} /> Transfer
           </button>
-          <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-limey px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors shadow-lg shadow-pine-900/20">
+          <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors shadow-lg shadow-pine-900/20">
             <Link2 size={14} strokeWidth={2.5} /> Link Wallet
           </button>
         </div>
@@ -107,7 +107,7 @@ export default function WalletsPage() {
           title="No wallets connected yet"
           hint="Link your GCash, Maya or bank account — or add cash on hand to start tracking everything in one place."
           action={
-            <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-limey px-4 py-2.5 text-xs font-black">
+            <button onClick={() => setLinkOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-xs font-black">
               <Plus size={14} strokeWidth={3} /> Link your first wallet
             </button>
           }
@@ -251,7 +251,7 @@ function WalletFormModal({
           <label className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">Type</label>
           <div className="grid grid-cols-3 gap-1.5 mt-1">
             {([["ewallet", "E-Wallet", Smartphone], ["cash", "Cash", Banknote], ["bank", "Bank", Landmark]] as const).map(([val, label, Icon]) => (
-              <button key={val} onClick={() => setType(val)} className={cx("flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-[11px] font-bold transition-all", type === val ? "border-pine-700 bg-pine-900 text-limey" : "border-pine-900/15 text-pine-900")}>
+              <button key={val} onClick={() => setType(val)} className={cx("flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-[11px] font-bold transition-all", type === val ? "border-pine-700 bg-pine-900 text-accent-bright" : "border-pine-900/15 text-pine-900")}>
                 <Icon size={14} /> {label}
               </button>
             ))}
@@ -283,7 +283,7 @@ function WalletFormModal({
             {iconKeys.map((k) => {
               const Icon = WALLET_ICONS[k];
               return (
-                <button key={k} onClick={() => setIcon(k)} aria-label={k} className={cx("w-9 h-9 rounded-xl flex items-center justify-center border transition-all", icon === k ? "border-pine-700 bg-pine-900 text-limey" : "border-pine-900/15 text-pine-800")}>
+                <button key={k} onClick={() => setIcon(k)} aria-label={k} className={cx("w-9 h-9 rounded-xl flex items-center justify-center border transition-all", icon === k ? "border-pine-700 bg-pine-900 text-accent-bright" : "border-pine-900/15 text-pine-800")}>
                   <Icon size={17} />
                 </button>
               );
@@ -303,7 +303,7 @@ function WalletFormModal({
               lastSync: initial?.lastSync ?? null,
             });
           }}
-          className="w-full rounded-2xl bg-pine-900 text-limey font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
         >
           {initial ? "Save changes" : "Add wallet"}
         </button>
@@ -400,7 +400,7 @@ function LinkWalletModal({
           <button
             onClick={start}
             disabled={number.replace(/\D/g, "").length < 7}
-            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-pine-900 text-limey font-bold text-sm py-3.5 hover:bg-pine-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            className="w-full flex items-center justify-center gap-2 rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
             <Link2 size={16} strokeWidth={2.5} /> Connect securely
           </button>

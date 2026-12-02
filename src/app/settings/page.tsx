@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import {
-  Settings, Download, RotateCcw, Trash2, ShieldCheck, Info, Smartphone,
-  BadgeCheck, ChevronRight, FlaskConical, Database,
+  Download, RotateCcw, Trash2, ShieldCheck, Smartphone, LogOut,
+  BadgeCheck, ChevronRight, FlaskConical, Cloud, CloudOff, Loader2, UserRound,
 } from "lucide-react";
 import { useStore } from "@/lib/store";
 import Link from "next/link";
@@ -11,9 +11,10 @@ import { downloadCSV, transactionsToCSV } from "@/lib/utils";
 import { Card, Modal, SectionHeader } from "@/components/ui";
 
 export default function SettingsPage() {
-  const { state, resetDemoData, clearAllData, toast } = useStore();
+  const { state, resetDemoData, clearAllData, toast, user, syncStatus, signOut, deleteAccount } = useStore();
   const [confirmReset, setConfirmReset] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [confirmDeleteAccount, setConfirmDeleteAccount] = useState(false);
 
   const exportCSV = () => {
     downloadCSV(`ibadyet-backup-${new Date().toISOString().slice(0, 10)}.csv`, transactionsToCSV(state.transactions, state));
@@ -26,6 +27,33 @@ export default function SettingsPage() {
         <h1 className="text-[22px] lg:text-2xl font-black text-pine-950 tracking-tight">Settings</h1>
         <p className="text-[11.5px] text-ink-muted mt-0.5">Data, sync and app preferences — all stored on this device.</p>
       </div>
+
+      {/* Account */}
+      <Card className="p-4 sm:p-5">
+        <SectionHeader title="Account" />
+        <div className="flex items-center gap-4">
+          <span className="w-14 h-14 rounded-2xl bg-pine-950 text-accent-bright flex items-center justify-center text-lg font-black shrink-0 select-none">
+            {user?.name ? user.name.trim().charAt(0).toUpperCase() : <UserRound size={22} />}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-black text-ink truncate">{user?.name ?? "Signed-in user"}</p>
+            <p className="text-[10.5px] text-ink-muted truncate">{user?.email}</p>
+            <p className="mt-1.5 inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider rounded-full px-2 py-0.5 border">
+              {syncStatus === "synced" && <span className="inline-flex items-center gap-1 text-accent border-accent/30 bg-accent/10 rounded-full px-2 py-0.5"><Cloud size={10} /> Synced to Neon</span>}
+              {syncStatus === "syncing" && <span className="inline-flex items-center gap-1 text-ink-muted border-ink/10 bg-ink/5 rounded-full px-2 py-0.5"><Loader2 size={10} className="animate-spin" /> Saving…</span>}
+              {syncStatus === "offline" && <span className="inline-flex items-center gap-1 text-[#B45309] border-[#B45309]/30 bg-[#B45309]/10 rounded-full px-2 py-0.5"><CloudOff size={10} /> Offline — kept on device, retries automatically</span>}
+              {syncStatus === "local" && <span className="inline-flex items-center gap-1 text-ink-muted border-ink/10 bg-ink/5 rounded-full px-2 py-0.5"><CloudOff size={10} /> On-device only</span>}
+              {syncStatus === "loading" && <span className="inline-flex items-center gap-1 text-ink-muted border-ink/10 bg-ink/5 rounded-full px-2 py-0.5"><Loader2 size={10} className="animate-spin" /> Checking sync…</span>}
+            </p>
+          </div>
+          <button
+            onClick={signOut}
+            className="flex items-center gap-1.5 rounded-xl border border-ink/15 px-3.5 py-2.5 text-[11px] font-bold text-ink hover:border-ink/40 transition-colors shrink-0"
+          >
+            <LogOut size={13} /> Sign out
+          </button>
+        </div>
+      </Card>
 
       {/* Linked accounts overview */}
       <Card className="p-4 sm:p-5">
@@ -78,9 +106,17 @@ export default function SettingsPage() {
             <Trash2 size={17} className="text-rose-500 shrink-0" />
             <span className="flex-1">
               <span className="block text-[12px] font-bold text-rose-700">Erase everything</span>
-              <span className="block text-[9.5px] text-rose-400">Delete all wallets, transactions, budgets, goals and bills on this device</span>
+              <span className="block text-[9.5px] text-rose-400">Delete all wallets, transactions, budgets, goals and bills — your account remains</span>
             </span>
             <ChevronRight size={15} className="text-rose-300" />
+          </button>
+          <button onClick={() => setConfirmDeleteAccount(true)} className="w-full flex items-center gap-3 rounded-2xl border border-[#B3392E]/25 px-4 py-3 hover:border-[#B3392E]/60 hover:bg-[#B3392E]/5 transition-all text-left">
+            <UserRound size={17} className="text-[#B3392E] shrink-0" />
+            <span className="flex-1">
+              <span className="block text-[12px] font-bold text-[#B3392E]">Delete my account</span>
+              <span className="block text-[9.5px] text-[#B3392E]/70">Permanently remove your account and every byte of its data from Neon</span>
+            </span>
+            <ChevronRight size={15} className="text-[#B3392E]/50" />
           </button>
         </div>
       </Card>
@@ -94,7 +130,7 @@ export default function SettingsPage() {
           <div>
             <p className="text-base font-black text-pine-950">iBadyet <span className="text-[10px] align-middle font-bold text-ink-muted">v1.0.0</span></p>
             <p className="text-[10.5px] text-ink-muted leading-snug mt-0.5">Ang budgeting app para sa totoong buhay — e-wallets, cash on hand, budgets, bills at ipon, lahat isang lugar.</p>
-            <p className="mt-1.5 text-[9px] uppercase tracking-[0.18em] font-bold text-pine-700 flex items-center gap-1"><Database size={10} /> Local-first · works offline</p>
+            <p className="mt-1.5 text-[9px] uppercase tracking-[0.18em] font-bold text-pine-700 flex items-center gap-1"><Cloud size={10} /> Neon Postgres · synced across devices</p>
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2 mt-4 text-center">
@@ -111,7 +147,7 @@ export default function SettingsPage() {
         </div>
       </Card>
 
-      <p className="text-center text-[9.5px] text-ink-muted flex items-center justify-center gap-1.5"><FlaskConical size={11} /> Demo build · data lives in your browser (localStorage) · nothing leaves this device</p>
+      <p className="text-center text-[9.5px] text-ink-muted flex items-center justify-center gap-1.5"><FlaskConical size={11} /> iBadyet v2 · Neon-backed per-user ledgers · local cache for offline reads</p>
 
       {/* Confirm reset */}
       <Modal open={confirmReset} onClose={() => setConfirmReset(false)} title="Reload demo data">
@@ -122,9 +158,18 @@ export default function SettingsPage() {
         </div>
       </Modal>
 
+      {/* Confirm delete account */}
+      <Modal open={confirmDeleteAccount} onClose={() => setConfirmDeleteAccount(false)} title="Delete account">
+        <p className="text-sm text-pine-950">This permanently deletes <b>{user?.email}</b> and all of its budgets, transactions, wallets, goals and bills from the database. It cannot be undone.</p>
+        <div className="flex gap-2 mt-4">
+          <button onClick={() => setConfirmDeleteAccount(false)} className="flex-1 rounded-2xl border border-pine-900/20 py-3 text-xs font-bold text-pine-900">Keep my account</button>
+          <button onClick={() => { deleteAccount(); }} className="flex-1 rounded-2xl bg-[#B3392E] text-white py-3 text-xs font-bold hover:bg-[#9c2f26]">Delete forever</button>
+        </div>
+      </Modal>
+
       {/* Confirm clear */}
       <Modal open={confirmClear} onClose={() => setConfirmClear(false)} title="Erase everything">
-        <p className="text-sm text-pine-950"><b>This wipes all data on this device</b> — wallets, transactions, budgets, goals and bills. There is no undo. Consider exporting a backup first.</p>
+        <p className="text-sm text-pine-950"><b>This wipes all your data</b> — wallets, transactions, budgets, goals and bills — in the cloud and on this device. There is no undo. Consider exporting a backup first. Your account and sign-in stay intact.</p>
         <div className="flex gap-2 mt-4">
           <button onClick={() => setConfirmClear(false)} className="flex-1 rounded-2xl border border-pine-900/20 py-3 text-xs font-bold text-pine-900">Cancel</button>
           <button onClick={() => { clearAllData(); toast("All data erased"); setConfirmClear(false); }} className="flex-1 rounded-2xl bg-rose-600 text-white py-3 text-xs font-bold hover:bg-rose-700">Erase all</button>

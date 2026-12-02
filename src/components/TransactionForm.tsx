@@ -97,12 +97,8 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
             className={cx(
               "py-2 rounded-xl text-xs font-bold uppercase tracking-wide transition-all",
               type === tOpt
-                ? tOpt === "expense"
-                  ? "bg-white text-rose-600 shadow-sm"
-                  : tOpt === "income"
-                    ? "bg-white text-emerald-600 shadow-sm"
-                    : "bg-white text-sky-700 shadow-sm"
-                : "text-pine-800/60 hover:text-pine-900"
+                ? "bg-white text-ink shadow-sm"
+                : "text-ink-muted hover:text-ink"
             )}
           >
             {tOpt}
@@ -151,12 +147,12 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
                   className={cx(
                     "flex flex-col items-center gap-1 py-2 px-1 rounded-2xl border text-center transition-all",
                     active
-                      ? "border-pine-700 bg-pine-900 text-limey shadow-md scale-[1.02]"
+                      ? "border-pine-700 bg-pine-900 text-accent-bright shadow-md scale-[1.02]"
                       : "border-pine-900/10 bg-white text-pine-900 hover:border-pine-700/40"
                   )}
                 >
                   <Icon size={17} strokeWidth={2} />
-                  <span className={cx("text-[9px] leading-tight font-semibold", active ? "text-limey" : "text-pine-800")}>
+                  <span className={cx("text-[9px] leading-tight font-semibold", active ? "text-accent-bright" : "text-pine-800")}>
                     {c.name}
                   </span>
                 </button>
@@ -213,7 +209,7 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
 
       <button
         onClick={submit}
-        className="mt-4 w-full flex items-center justify-center gap-2 rounded-2xl bg-pine-900 text-limey font-bold text-sm py-3.5 hover:bg-pine-800 active:scale-[0.99] transition shadow-lg shadow-pine-900/20"
+        className="mt-4 w-full flex items-center justify-center gap-2 rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 active:scale-[0.99] transition shadow-lg shadow-pine-900/20"
       >
         <Check size={18} strokeWidth={3} />
         {editing ? "Save changes" : type === "income" ? "Add income" : type === "transfer" ? "Record transfer" : "Add expense"}
