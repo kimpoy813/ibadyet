@@ -23,9 +23,21 @@ interface Toast {
   message: string;
 }
 
+export interface SessionInfo {
+  id: string;
+  email: string;
+  name: string;
+}
+
+export type SyncStatus = "loading" | "synced" | "syncing" | "offline" | "local";
+
 interface Store {
   state: AppState;
   mounted: boolean;
+  user: SessionInfo | null;
+  syncStatus: SyncStatus;
+  signOut: () => void;
+  deleteAccount: () => Promise<void>;
   balances: Record<string, number>;
   totalBalance: number;
   cashOnHand: number;
@@ -68,39 +80,112 @@ interface Store {
 const Ctx = createContext<Store | null>(null);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  // SSR-safe: start empty, hydrate from localStorage (or generate the demo
-  // seed) only on the client inside useEffect — new Date() is not allowed
-  // during prerender.
+  // SSR-safe: start empty, hydrate from the server (or legacy local data)
+  // only on the client inside useEffect — new Date() is not allowed during prerender.
   const [state, setState] = useState<AppState>(EMPTY_STATE);
   const [mounted, setMounted] = useState(false);
+  const [user, setUser] = useState<SessionInfo | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>("loading");
   const [quickAdd, setQuickAdd] = useState<QuickAddConfig>({ open: false, type: "expense", edit: null });
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   useEffect(() => {
-    let initial = buildSeed();
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
+    let cancelled = false;
+    const readLegacy = (): AppState | null => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
         const parsed = JSON.parse(raw) as AppState;
-        if (parsed && Array.isArray(parsed.wallets) && Array.isArray(parsed.transactions)) {
-          initial = parsed;
+        if (parsed && Array.isArray(parsed.wallets) && Array.isArray(parsed.transactions)) return parsed;
+      } catch { /* ignore */ }
+      return null;
+    };
+
+    (async () => {
+      // 1) who is this?
+      let me: SessionInfo | null = null;
+      try {
+        const meRes = await fetch("/api/auth/me", { cache: "no-store" });
+        if (meRes.status === 401) {
+          window.location.replace("/login");
+          return;
         }
+        if (meRes.ok) me = (await meRes.json()).user ?? null;
+      } catch {
+        me = null;
       }
-    } catch {
-      /* corrupted storage → fall back to fresh seed */
-    }
-    setState(initial);
-    setMounted(true);
+      if (cancelled) return;
+
+      // 2) load their data (or seed a brand-new account)
+      let initial: AppState | null = null;
+      try {
+        const res = await fetch("/api/state", { cache: "no-store" });
+        if (res.ok) {
+          initial = ((await res.json()) as { state: AppState }).state;
+        } else if (res.status === 404) {
+          const legacy = readLegacy();
+          initial = legacy ?? buildSeed();
+          // persist immediately so the account is seeded once
+          fetch("/api/state", {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ state: initial }),
+          }).catch(() => setSyncStatus("offline"));
+        } else if (res.status === 401) {
+          window.location.replace("/login");
+          return;
+        }
+      } catch {
+        initial = readLegacy(); // network down → work from local cache
+        if (!cancelled) setSyncStatus("offline");
+      }
+      if (cancelled) return;
+
+      const fallback = initial ?? buildSeed();
+      setUser(me);
+      setState(fallback);
+      if (!me) setSyncStatus("local");
+      else setSyncStatus((s) => (s === "offline" ? "offline" : "synced"));
+      setMounted(true);
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Local cache on every change + debounced cloud save
   useEffect(() => {
     if (!mounted) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      /* quota exceeded — ignore */
-    }
-  }, [state, mounted]);
+    } catch { /* quota — ignore */ }
+    if (!user) return;
+    setSyncStatus((s) => (s === "local" ? s : "syncing"));
+    const t = window.setTimeout(async () => {
+      try {
+        const res = await fetch("/api/state", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ state }),
+        });
+        setSyncStatus(res.ok ? "synced" : "offline");
+      } catch {
+        setSyncStatus("offline");
+      }
+    }, 700);
+    return () => window.clearTimeout(t);
+  }, [state, mounted, user]);
+
+  const signOut = useCallback(() => {
+    fetch("/api/auth/logout", { method: "POST" }).finally(() => {
+      window.location.href = "/login";
+    });
+  }, []);
+
+  const deleteAccount = useCallback(async () => {
+    await fetch("/api/auth/account", { method: "DELETE" });
+    try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+    window.location.href = "/login";
+  }, []);
 
   const toast = useCallback((message: string) => {
     const id = Date.now() + Math.random();
@@ -305,7 +390,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const clearAllData = useCallback(() => setState(EMPTY_STATE), []);
 
   const value: Store = {
-    state, mounted, balances, totalBalance, cashOnHand,
+    state, mounted, user, syncStatus, signOut, deleteAccount, balances, totalBalance, cashOnHand,
     quickAdd, openQuickAdd, closeQuickAdd, toast, toasts,
     addTransaction, updateTransaction, deleteTransaction,
     addWallet, updateWallet, deleteWallet, syncWallet,

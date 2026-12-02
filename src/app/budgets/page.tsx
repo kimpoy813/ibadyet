@@ -29,7 +29,7 @@ export default function BudgetsPage() {
           <h1 className="text-[22px] lg:text-2xl font-black text-pine-950 tracking-tight">Monthly Budgets</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">{monthLabel(mk)} · envelope-style limits per category, tracked live.</p>
         </div>
-        <button onClick={() => setAdding(true)} disabled={unbudgeted.length === 0} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-limey px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 disabled:opacity-40 transition-colors">
+        <button onClick={() => setAdding(true)} disabled={unbudgeted.length === 0} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 disabled:opacity-40 transition-colors">
           <Plus size={14} strokeWidth={3} /> New Budget
         </button>
       </div>
@@ -38,7 +38,7 @@ export default function BudgetsPage() {
       <Card className="p-5 bg-gradient-to-br from-pine-900 to-pine-950 text-white border-pine-800">
         <div className="flex flex-col sm:flex-row sm:items-center gap-5">
           <div className="flex-1">
-            <p className="text-[9.5px] uppercase tracking-[0.22em] text-limey/90 font-bold flex items-center gap-1.5"><PieChart size={12} /> Total budgeted</p>
+            <p className="text-[9.5px] uppercase tracking-[0.22em] text-accent-bright/90 font-bold flex items-center gap-1.5"><PieChart size={12} /> Total budgeted</p>
             <p className="text-3xl font-black tabular-nums mt-1">{fmtPHP0(totalSpent)} <span className="text-base text-white/50 font-bold">/ {fmtPHP0(totalLimit)}</span></p>
             <div className="mt-3">
               <ProgressBar pct={overallPct} tone="lime" className="bg-white/15" />
@@ -52,7 +52,7 @@ export default function BudgetsPage() {
               <p className="text-[9px] uppercase tracking-wider text-white/55 font-bold mt-1">Over budget</p>
             </div>
             <div className="rounded-2xl bg-black/25 border border-white/10 p-3">
-              <TrendingDown size={14} className="text-limey" />
+              <TrendingDown size={14} className="text-accent-bright" />
               <p className="text-lg font-black tabular-nums mt-1 leading-none">{budgeted.length}</p>
               <p className="text-[9px] uppercase tracking-wider text-white/55 font-bold mt-1">Active envelopes</p>
             </div>
@@ -67,7 +67,7 @@ export default function BudgetsPage() {
           title="No budgets set yet"
           hint="Create envelopes for your top spending categories — food, groceries, transport — and watch them fill up as you spend."
           action={
-            <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-limey px-4 py-2.5 text-xs font-black">
+            <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-xs font-black">
               <Plus size={14} strokeWidth={3} /> Add your first budget
             </button>
           }
@@ -198,7 +198,7 @@ function BudgetModal({
             if (!effectiveCategory || !Number.isFinite(val) || val <= 0) { setError("Enter a limit above zero."); return; }
             onSubmit(effectiveCategory, Math.round(val * 100) / 100);
           }}
-          className="w-full rounded-2xl bg-pine-900 text-limey font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
         >
           Save budget
         </button>

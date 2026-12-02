@@ -73,15 +73,13 @@ export function ProgressBar({
 }) {
   const clamped = Math.min(Math.max(pct, 0), 100);
   const color =
-    tone === "lime"
-      ? "bg-limey"
-      : tone === "emerald"
-        ? "bg-emerald-500"
-        : pct >= 100
-          ? "bg-rose-500"
-          : pct >= 80
-            ? "bg-amber-400"
-            : "bg-emerald-500";
+    tone === "lime" || tone === "emerald"
+      ? "bg-accent"
+      : pct >= 100
+        ? "bg-[#B3392E]"
+        : pct >= 80
+          ? "bg-[#D97706]"
+          : "bg-accent";
   return (
     <div className={cx("h-2 w-full rounded-full bg-pine-900/10 overflow-hidden", className)}>
       <div
