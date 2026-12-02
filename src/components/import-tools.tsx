@@ -129,8 +129,6 @@ export function CsvImportModal({ open, onClose }: { open: boolean; onClose: () =
   const [error, setError] = useState("");
   const [fileName, setFileName] = useState("");
 
-  const withType = (rows: ParsedRow[]): ParsedRow[] => rows;
-
   const onFile = (file: File | undefined) => {
     setError(""); setResult(null); setDupes([]); setEdits(null);
     if (!file) return;
