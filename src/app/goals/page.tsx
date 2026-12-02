@@ -8,7 +8,7 @@ import { Card, EmptyState, Modal, ProgressBar } from "@/components/ui";
 import { differenceInCalendarMonths, parseISO } from "date-fns";
 
 const EMOJIS = ["🛟", "💻", "🏝️", "🚗", "🏠", "🎓", "💍", "📱", "✈️", "🎁", "🛡️", "🎂"];
-const COLORS = ["#0ea5e9", "#8b5cf6", "#f59e0b", "#10b981", "#ec4899", "#6366f1", "#14b8a6"];
+const COLORS = ["#8FD8C8", "#4FBFA8", "#2FA896", "#0F766E"];
 
 export default function GoalsPage() {
   const { state, contributeGoal, addGoal, updateGoal, deleteGoal, toast } = useStore();
@@ -27,7 +27,7 @@ export default function GoalsPage() {
           <h1 className="text-[22px] lg:text-2xl font-black text-ink tracking-tight">Savings Goals</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">Save with purpose — every peso parked here has a name and a date.</p>
         </div>
-        <button onClick={() => setAddOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors">
+        <button onClick={() => setAddOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-2.5 text-[11.5px] font-black hover:bg-[#12836F] transition-colors">
           <Plus size={14} strokeWidth={3} /> New Goal
         </button>
       </div>
@@ -50,7 +50,7 @@ export default function GoalsPage() {
           title="No goals yet"
           hint="Name your next big purchase — emergency fund, appliance, travel — and start dripping money into it."
           action={
-            <button onClick={() => setAddOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-xs font-black">
+            <button onClick={() => setAddOpen(true)} className="flex items-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-2.5 text-xs font-black">
               <Plus size={14} strokeWidth={3} /> Create a goal
             </button>
           }
@@ -75,7 +75,7 @@ export default function GoalsPage() {
                     <div className="min-w-0 flex-1">
                       <p className="font-extrabold text-ink text-[13px] leading-tight">{g.name}</p>
                       {done ? (
-                        <p className="text-[9.5px] font-black uppercase tracking-wider text-emerald-400 flex items-center gap-1 mt-1"><CheckCircle2 size={11} /> Fully funded!</p>
+                        <p className="text-[9.5px] font-black uppercase tracking-wider text-accent-bright flex items-center gap-1 mt-1"><CheckCircle2 size={11} /> Fully funded!</p>
                       ) : pace ? (
                         <p className="text-[9.5px] font-semibold text-ink-muted flex items-center gap-1 mt-1"><CalendarClock size={10} /> {pace}</p>
                       ) : null}
@@ -83,19 +83,19 @@ export default function GoalsPage() {
                   </div>
                   <div className="flex items-end justify-between gap-2 mt-3">
                     <p className="text-xl font-black tabular-nums text-ink leading-none">{fmtPHP0(g.saved)}<span className="block text-[9.5px] text-ink-muted font-bold mt-1">of {fmtPHP0(g.target)}</span></p>
-                    <p className="text-sm font-black tabular-nums" style={{ color: g.color }}>{pct.toFixed(0)}%</p>
+                    <p className="text-sm font-black tabular-nums text-accent-bright">{pct.toFixed(0)}%</p>
                   </div>
                   <ProgressBar pct={pct} tone="lime" className="mt-1.5" />
                   <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-white/[0.06]">
                     <button
                       onClick={() => setContributing(g.id)}
-                      className="flex items-center gap-1.5 rounded-xl bg-pine-900 text-accent-bright text-[10.5px] font-black px-3 py-2 hover:bg-pine-800 transition-colors"
+                      className="flex items-center gap-1.5 rounded-xl bg-accent text-white text-[10.5px] font-black px-3 py-2 hover:bg-[#12836F] transition-colors"
                     >
                       <HandCoins size={13} /> Add money
                     </button>
                     <div className="flex items-center gap-1">
                       <button onClick={() => setEditing(g.id)} aria-label="Edit goal" className="p-2 rounded-lg text-ink hover:bg-white/5"><Pencil size={13} /></button>
-                      <button onClick={() => setDeleting(g.id)} aria-label="Delete goal" className="p-2 rounded-lg text-rose-400 hover:bg-rose-400/10"><Trash2 size={13} /></button>
+                      <button onClick={() => setDeleting(g.id)} aria-label="Delete goal" className="p-2 rounded-lg text-danger hover:bg-danger/10"><Trash2 size={13} /></button>
                     </div>
                   </div>
                 </div>
@@ -179,7 +179,7 @@ function ContributeModal({ goalId, onClose }: { goalId: string; onClose: () => v
             toast(`₱${val.toLocaleString()} moved to ${goal.name}`);
             onClose();
           }}
-          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-accent text-white font-bold text-sm py-3.5 hover:bg-[#12836F] transition-colors"
         >
           Confirm contribution
         </button>
@@ -237,14 +237,14 @@ function GoalFormModal({
             <input type="date" value={deadline ?? ""} onChange={(e) => setDeadline(e.target.value)} className={cx(inputCls, "mt-1")} />
           </div>
         </div>
-        {error && <p className="text-xs font-semibold text-rose-400">{error}</p>}
+        {error && <p className="text-xs font-semibold text-danger">{error}</p>}
         <button
           onClick={() => {
             const val = parseFloat(target.replace(/,/g, ""));
             if (!name.trim() || !Number.isFinite(val) || val <= 0) { setError("Name the goal and set a target above zero."); return; }
             onSubmit({ name: name.trim(), emoji, color, target: Math.round(val * 100) / 100, deadline: deadline || null });
           }}
-          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-accent text-white font-bold text-sm py-3.5 hover:bg-[#12836F] transition-colors"
         >
           {goal ? "Save changes" : "Create goal"}
         </button>

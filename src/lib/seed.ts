@@ -35,15 +35,15 @@ export function buildSeed(): AppState {
   });
 
   const wallets: Wallet[] = [
-    { id: "w-gcash", name: "GCash", type: "ewallet", color: "#0b84f3", icon: "smartphone",
+    { id: "w-gcash", name: "GCash", type: "ewallet", color: "#8FD8C8", icon: "smartphone",
       initialBalance: 4200, maskedNumber: "•••• 4821", linked: true,
       lastSync: new Date(now.getTime() - 2 * 60 * 1000).toISOString(), createdAt: nowISO },
-    { id: "w-maya", name: "Maya", type: "ewallet", color: "#00b140", icon: "smartphone",
+    { id: "w-maya", name: "Maya", type: "ewallet", color: "#8FD8C8", icon: "smartphone",
       initialBalance: 1650, maskedNumber: "•••• 9034", linked: true,
       lastSync: new Date(now.getTime() - 9 * 60 * 1000).toISOString(), createdAt: nowISO },
-    { id: "w-cash", name: "Cash on Hand", type: "cash", color: "#f59e0b", icon: "banknote",
+    { id: "w-cash", name: "Cash on Hand", type: "cash", color: "#8FD8C8", icon: "banknote",
       initialBalance: 750, linked: false, createdAt: nowISO },
-    { id: "w-bdo", name: "BDO Savings", type: "bank", color: "#1e3a8a", icon: "landmark",
+    { id: "w-bdo", name: "BDO Savings", type: "bank", color: "#8FD8C8", icon: "landmark",
       initialBalance: 34000, maskedNumber: "•••• 2210", linked: true,
       lastSync: new Date(now.getTime() - 26 * 60 * 60 * 1000).toISOString(), createdAt: nowISO },
   ];
@@ -171,9 +171,9 @@ export function buildSeed(): AppState {
     transactions.filter((tx) => tx.goalId === goalId).reduce((s, tx) => s + tx.amount, 0);
 
   const goals: Goal[] = [
-    { id: "goal-emergency", name: "Emergency Fund", emoji: "🛟", color: "#0ea5e9", target: 60000, saved: savedFor("goal-emergency"), deadline: null, createdAt: nowISO },
-    { id: "goal-laptop", name: "New Laptop", emoji: "💻", color: "#8b5cf6", target: 65000, saved: savedFor("goal-laptop"), deadline: dISO(y, m + 4 > 12 ? 12 : m + 4, 30), createdAt: nowISO },
-    { id: "goal-elnido", name: "El Nido Trip", emoji: "🏝️", color: "#f59e0b", target: 25000, saved: savedFor("goal-elnido"), deadline: dISO(y + 1, 4, 30), createdAt: nowISO },
+    { id: "goal-emergency", name: "Emergency Fund", emoji: "🛟", color: "#4FBFA8", target: 60000, saved: savedFor("goal-emergency"), deadline: null, createdAt: nowISO },
+    { id: "goal-laptop", name: "New Laptop", emoji: "💻", color: "#8FD8C8", target: 65000, saved: savedFor("goal-laptop"), deadline: dISO(y, m + 4 > 12 ? 12 : m + 4, 30), createdAt: nowISO },
+    { id: "goal-elnido", name: "El Nido Trip", emoji: "🏝️", color: "#8FD8C8", target: 25000, saved: savedFor("goal-elnido"), deadline: dISO(y + 1, 4, 30), createdAt: nowISO },
   ];
 
   // Fix laptop deadline overflow (m + 4 can exceed December)

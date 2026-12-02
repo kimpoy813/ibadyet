@@ -71,13 +71,13 @@ export default function SettingsPage() {
                   <span className="block text-[11.5px] font-bold text-ink truncate">{w.name}</span>
                   <span className="block text-[9px] text-ink-muted">{w.linked ? "Read-only link · auto-sync" : "Manual entry"}</span>
                 </span>
-                {w.linked && <BadgeCheck size={15} className="text-emerald-400 shrink-0" />}
+                {w.linked && <BadgeCheck size={15} className="text-accent-bright shrink-0" />}
               </li>
             ))}
           </ul>
         )}
-        <p className="mt-3 flex items-start gap-1.5 text-[9.5px] text-ink-muted leading-snug bg-sky-400/10 border border-sky-400/20 rounded-xl px-3 py-2">
-          <ShieldCheck size={12} className="shrink-0 mt-0.5 text-sky-300" />
+        <p className="mt-3 flex items-start gap-1.5 text-[9.5px] text-ink-muted leading-snug bg-accent/[0.12] border border-accent/25 rounded-xl px-3 py-2">
+          <ShieldCheck size={12} className="shrink-0 mt-0.5 text-accent-bright" />
           iBadyet never asks for your MPIN or password. Live GCash/Maya/bank feeds in production require BSP-licensed aggregator APIs (e.g. Brankas, Xendit, Finverse); this build demonstrates the full flow with a local ledger.
         </p>
       </Card>
@@ -94,7 +94,7 @@ export default function SettingsPage() {
             </span>
             <ChevronRight size={15} className="text-ink-muted" />
           </button>
-          <button onClick={() => setConfirmReset(true)} className="w-full flex items-center gap-3 rounded-2xl border border-white/10 px-4 py-3 hover:border-[#E2A64B]/40 hover:bg-amber-400/10/60 transition-all text-left">
+          <button onClick={() => setConfirmReset(true)} className="w-full flex items-center gap-3 rounded-2xl border border-white/10 px-4 py-3 hover:border-[#E2A64B]/40 hover:bg-amber-400/10 transition-all text-left">
             <RotateCcw size={17} className="text-amber-400 shrink-0" />
             <span className="flex-1">
               <span className="block text-[12px] font-bold text-ink">Reload demo data</span>
@@ -102,13 +102,13 @@ export default function SettingsPage() {
             </span>
             <ChevronRight size={15} className="text-ink-muted" />
           </button>
-          <button onClick={() => setConfirmClear(true)} className="w-full flex items-center gap-3 rounded-2xl border border-rose-400/40/25 px-4 py-3 hover:border-rose-400/40 hover:bg-rose-400/10/60 transition-all text-left">
-            <Trash2 size={17} className="text-rose-400 shrink-0" />
+          <button onClick={() => setConfirmClear(true)} className="w-full flex items-center gap-3 rounded-2xl border border-danger/25 px-4 py-3 hover:border-danger/40 hover:bg-danger/10 transition-all text-left">
+            <Trash2 size={17} className="text-danger shrink-0" />
             <span className="flex-1">
-              <span className="block text-[12px] font-bold text-rose-300">Erase everything</span>
-              <span className="block text-[9.5px] text-rose-400">Delete all wallets, transactions, budgets, goals and bills — your account remains</span>
+              <span className="block text-[12px] font-bold text-danger">Erase everything</span>
+              <span className="block text-[9.5px] text-danger">Delete all wallets, transactions, budgets, goals and bills — your account remains</span>
             </span>
-            <ChevronRight size={15} className="text-rose-300" />
+            <ChevronRight size={15} className="text-danger" />
           </button>
           <button onClick={() => setConfirmDeleteAccount(true)} className="w-full flex items-center gap-3 rounded-2xl border border-[#E0634F]/25 px-4 py-3 hover:border-[#E0634F]/60 hover:bg-[#E0634F]/5 transition-all text-left">
             <UserRound size={17} className="text-[#E0634F] shrink-0" />
@@ -154,7 +154,7 @@ export default function SettingsPage() {
         <p className="text-sm text-ink">This replaces everything currently saved with the original sample data. Your current changes will be lost.</p>
         <div className="flex gap-2 mt-4">
           <button onClick={() => setConfirmReset(false)} className="flex-1 rounded-2xl border border-white/20 py-3 text-xs font-bold text-ink">Keep mine</button>
-          <button onClick={() => { resetDemoData(); toast("Demo data restored"); setConfirmReset(false); }} className="flex-1 rounded-2xl bg-amber-400/100 text-ink py-3 text-xs font-black hover:bg-amber-400">Reload demo</button>
+          <button onClick={() => { resetDemoData(); toast("Demo data restored"); setConfirmReset(false); }} className="flex-1 rounded-2xl bg-amber-400 text-ink py-3 text-xs font-black hover:bg-amber-400">Reload demo</button>
         </div>
       </Modal>
 

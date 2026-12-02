@@ -92,10 +92,10 @@ export default function Dashboard() {
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[10.5px] font-semibold">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 border border-white/10 px-2.5 py-1">
-              <Banknote size={12} className="text-amber-300" /> Cash {fmtPHP0(cashOnHand)}
+              <Banknote size={12} className="text-accent-bright" /> Cash {fmtPHP0(cashOnHand)}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 border border-white/10 px-2.5 py-1">
-              <Smartphone size={12} className="text-sky-300" /> E-wallets & banks {fmtPHP0(walletTotal)}
+              <Smartphone size={12} className="text-accent-bright" /> E-wallets & banks {fmtPHP0(walletTotal)}
             </span>
           </div>
 
@@ -105,7 +105,7 @@ export default function Dashboard() {
               <p className="text-[13px] sm:text-sm font-extrabold tabular-nums mt-0.5">{fmtPHP0(income)}</p>
             </div>
             <div className="px-3 py-2.5">
-              <p className="text-[8.5px] uppercase tracking-wider text-[#EFA79A] font-bold flex items-center gap-1"><ArrowUpRight size={10} /> Expenses</p>
+              <p className="text-[8.5px] uppercase tracking-wider text-danger font-bold flex items-center gap-1"><ArrowUpRight size={10} /> Expenses</p>
               <p className="text-[13px] sm:text-sm font-extrabold tabular-nums mt-0.5">{fmtPHP0(expense)}</p>
             </div>
             <div className="px-3 py-2.5">
@@ -163,14 +163,14 @@ export default function Dashboard() {
                 const Icon = cat.icon;
                 return (
                   <li key={b.id} className="py-2.5 flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${cat.color}1f`, color: cat.color }}>
+                    <span className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-white/[0.05] text-ink-muted">
                       <Icon size={15} />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-baseline justify-between gap-2">
                         <p className="text-[11.5px] font-bold text-ink truncate">{cat.name}</p>
                         <p className="text-[10px] tabular-nums text-ink-muted shrink-0">
-                          <span className={cx("font-bold", b.pct >= 100 ? "text-rose-400" : "text-ink")}>{fmtPHP0(b.spent)}</span> / {fmtPHP0(b.limit)}
+                          <span className={cx("font-bold", b.pct >= 100 ? "text-danger" : "text-ink")}>{fmtPHP0(b.spent)}</span> / {fmtPHP0(b.limit)}
                         </p>
                       </div>
                       <ProgressBar pct={b.pct} className="mt-1.5" />
@@ -190,7 +190,7 @@ export default function Dashboard() {
           />
           {upcomingBills.length === 0 ? (
             <div className="py-5 text-center">
-              <CheckCircle2 size={28} className="text-emerald-400 mx-auto mb-1.5" />
+              <CheckCircle2 size={28} className="text-accent-bright mx-auto mb-1.5" />
               <p className="text-xs font-bold text-ink">All bills paid for {monthLabel(mk).split(" ")[0]}!</p>
               <p className="text-[10.5px] text-ink-muted">Nothing left to pay this month.</p>
             </div>
@@ -200,14 +200,14 @@ export default function Dashboard() {
                 <li key={b.id} className="flex items-center gap-2.5 rounded-2xl border border-white/10 px-3 py-2.5">
                   <span className={cx(
                     "w-9 h-9 rounded-xl flex flex-col items-center justify-center shrink-0 leading-none",
-                    b.daysLeft < 0 ? "bg-rose-400/10 text-rose-300" : b.daysLeft <= 3 ? "bg-amber-400/10 text-amber-300" : "bg-white/5 text-ink"
+                    b.daysLeft < 0 ? "bg-danger/10 text-danger" : b.daysLeft <= 3 ? "bg-amber-400/10 text-amber-300" : "bg-white/5 text-ink"
                   )}>
                     <span className="text-[13px] font-black">{b.dueDay}</span>
                     <span className="text-[6.5px] font-bold uppercase">{format(new Date(), "MMM")}</span>
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[11.5px] font-bold text-ink truncate">{b.name}</span>
-                    <span className={cx("block text-[9.5px] font-semibold", b.daysLeft < 0 ? "text-rose-400" : "text-ink-muted")}>
+                    <span className={cx("block text-[9.5px] font-semibold", b.daysLeft < 0 ? "text-danger" : "text-ink-muted")}>
                       {b.daysLeft < 0 ? `${-b.daysLeft}d overdue` : b.daysLeft === 0 ? "Due today" : `In ${b.daysLeft} day${b.daysLeft > 1 ? "s" : ""}`}
                       {b.autopay ? " · Auto-pay" : ""}
                     </span>
@@ -250,8 +250,8 @@ export default function Dashboard() {
               )}
               <li className="flex gap-2">
                 {net >= 0
-                  ? <TrendingUp size={14} className="shrink-0 mt-0.5 text-emerald-400" />
-                  : <TrendingDown size={14} className="shrink-0 mt-0.5 text-rose-400" />}
+                  ? <TrendingUp size={14} className="shrink-0 mt-0.5 text-accent-bright" />
+                  : <TrendingDown size={14} className="shrink-0 mt-0.5 text-danger" />}
                 <span>
                   {net >= 0
                     ? <>You&apos;re <b>{fmtPHP0(net)} ahead</b> this month. Keep it up!</>
@@ -259,7 +259,7 @@ export default function Dashboard() {
                 </span>
               </li>
               <li className="flex gap-2">
-                <Sparkles size={14} className="shrink-0 mt-0.5 text-amber-400" />
+                <Sparkles size={14} className="shrink-0 mt-0.5 text-accent-bright" />
                 <span>Day {new Date().getDate()} of {new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0).getDate()} — {Math.round(progress * 100)}% of the month gone. Review budgets before payday splurge.</span>
               </li>
             </ul>

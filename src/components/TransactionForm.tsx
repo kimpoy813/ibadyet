@@ -147,7 +147,7 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
                   className={cx(
                     "flex flex-col items-center gap-1 py-2 px-1 rounded-2xl border text-center transition-all",
                     active
-                      ? "border-pine-700 bg-pine-900 text-accent-bright shadow-md scale-[1.02]"
+                      ? "border-accent bg-accent text-white shadow-md scale-[1.02]"
                       : "border-white/10 bg-pine-900 text-ink hover:border-white/25"
                   )}
                 >
@@ -205,11 +205,11 @@ export default function TransactionForm({ onDone }: { onDone?: () => void }) {
         <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional note…" className={inputCls} />
       </div>
 
-      {error && <p className="mt-3 text-xs font-semibold text-rose-400 bg-rose-400/10 border border-rose-400/40/25 rounded-xl px-3 py-2">{error}</p>}
+      {error && <p className="mt-3 text-xs font-semibold text-danger bg-danger/10 border border-danger/25 rounded-xl px-3 py-2">{error}</p>}
 
       <button
         onClick={submit}
-        className="mt-4 w-full flex items-center justify-center gap-2 rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 active:scale-[0.99] transition shadow-lg shadow-black/40"
+        className="mt-4 w-full flex items-center justify-center gap-2 rounded-2xl bg-accent text-white font-bold text-sm py-3.5 hover:bg-[#12836F] active:scale-[0.99] transition shadow-lg shadow-[0_10px_28px_-10px_rgba(15,118,110,0.55)]"
       >
         <Check size={18} strokeWidth={3} />
         {editing ? "Save changes" : type === "income" ? "Add income" : type === "transfer" ? "Record transfer" : "Add expense"}

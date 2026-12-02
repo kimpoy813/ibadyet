@@ -40,7 +40,7 @@ export default function BillsPage() {
           <h1 className="text-[22px] lg:text-2xl font-black text-ink tracking-tight">Bills &amp; Dues</h1>
           <p className="text-[11.5px] text-ink-muted mt-0.5">{monthLabel(mk)} · recurring payments, paid straight from the right wallet.</p>
         </div>
-        <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-[11.5px] font-black hover:bg-pine-800 transition-colors">
+        <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-2.5 text-[11.5px] font-black hover:bg-[#12836F] transition-colors">
           <Plus size={14} strokeWidth={3} /> Add Bill
         </button>
       </div>
@@ -67,7 +67,7 @@ export default function BillsPage() {
           title="No recurring bills yet"
           hint="Add rent, Meralco, internet, Netflix — anything that bills you on a schedule — and never get surprised again."
           action={
-            <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-pine-900 text-accent-bright px-4 py-2.5 text-xs font-black">
+            <button onClick={() => setAdding(true)} className="flex items-center gap-1.5 rounded-2xl bg-accent text-white px-4 py-2.5 text-xs font-black">
               <Plus size={14} strokeWidth={3} /> Add your first bill
             </button>
           }
@@ -85,29 +85,29 @@ export default function BillsPage() {
               <Card key={b.id} className={cx("p-3 sm:p-4 flex items-center gap-3", paid && "opacity-80")}>
                 <div className={cx(
                   "w-12 h-12 rounded-2xl flex flex-col items-center justify-center leading-none shrink-0",
-                  paid ? "bg-emerald-400/10 text-emerald-300" : daysLeft < 0 ? "bg-rose-400/10 text-rose-300" : daysLeft <= 3 ? "bg-amber-400/10 text-amber-300" : "bg-white/5 text-ink"
+                  paid ? "bg-accent/[0.12] text-accent-bright" : daysLeft < 0 ? "bg-danger/10 text-danger" : daysLeft <= 3 ? "bg-amber-400/10 text-amber-300" : "bg-white/5 text-ink"
                 )}>
                   {paid ? <BadgeCheck size={22} /> : <><span className="text-base font-black">{b.dueDay}</span><span className="text-[7px] font-bold uppercase">{format(new Date(), "MMM")}</span></>}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <p className="font-extrabold text-ink text-[12.5px]">{b.name}</p>
-                    {b.autopay && <span className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase tracking-wider bg-sky-400/10 text-sky-300 rounded-full px-1.5 py-0.5"><Zap size={8} /> Auto</span>}
+                    {b.autopay && <span className="inline-flex items-center gap-0.5 text-[8px] font-black uppercase tracking-wider bg-accent/[0.12] text-accent-bright rounded-full px-1.5 py-0.5"><Zap size={8} /> Auto</span>}
                   </div>
                   <p className="text-[9.5px] text-ink-muted mt-0.5 flex items-center gap-1.5 flex-wrap">
-                    <span className="inline-flex items-center gap-1"><CatIcon size={10} style={{ color: cat.color }} />{cat.name}</span>
+                    <span className="inline-flex items-center gap-1"><CatIcon size={10} className="text-ink-muted" />{cat.name}</span>
                     {wallet && WalletIcon && <span className="inline-flex items-center gap-1">· <WalletIcon size={10} />{wallet.name}</span>}
-                    {!paid && <span className={cx("font-bold", daysLeft < 0 ? "text-rose-400" : "text-ink-muted")}>· {daysLeft < 0 ? `${-daysLeft}d overdue` : daysLeft === 0 ? "due today" : `in ${daysLeft}d`}</span>}
+                    {!paid && <span className={cx("font-bold", daysLeft < 0 ? "text-danger" : "text-ink-muted")}>· {daysLeft < 0 ? `${-daysLeft}d overdue` : daysLeft === 0 ? "due today" : `in ${daysLeft}d`}</span>}
                   </p>
                 </div>
                 <div className="text-right shrink-0">
                   <p className="text-[13px] sm:text-sm font-black tabular-nums text-ink">{fmtPHP0(b.amount)}</p>
                   {paid ? (
-                    <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-emerald-300 mt-1"><Check size={11} strokeWidth={4} /> Paid</span>
+                    <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider text-accent-bright mt-1"><Check size={11} strokeWidth={4} /> Paid</span>
                   ) : (
                     <button
                       onClick={() => { payBill(b.id); toast(`${b.name} paid from ${wallet?.name ?? "wallet"}`); }}
-                      className="mt-1 inline-flex items-center gap-1 rounded-lg bg-pine-900 text-accent-bright text-[9.5px] font-black px-2.5 py-1.5 hover:bg-pine-800 transition-colors"
+                      className="mt-1 inline-flex items-center gap-1 rounded-lg bg-accent text-white text-[9.5px] font-black px-2.5 py-1.5 hover:bg-[#12836F] transition-colors"
                     >
                       <Check size={10} strokeWidth={4} /> Pay now
                     </button>
@@ -115,7 +115,7 @@ export default function BillsPage() {
                 </div>
                 <div className="hidden sm:flex flex-col gap-1 shrink-0">
                   <button onClick={() => setEditing(b.id)} aria-label="Edit bill" className="p-2 rounded-lg text-ink hover:bg-white/5"><Pencil size={13} /></button>
-                  <button onClick={() => setDeleting(b.id)} aria-label="Delete bill" className="p-2 rounded-lg text-rose-400 hover:bg-rose-400/10"><Trash2 size={13} /></button>
+                  <button onClick={() => setDeleting(b.id)} aria-label="Delete bill" className="p-2 rounded-lg text-danger hover:bg-danger/10"><Trash2 size={13} /></button>
                 </div>
               </Card>
             );
@@ -124,7 +124,7 @@ export default function BillsPage() {
       )}
 
       {/* Add bill on mobile: extra bottom edit/delete handled inline on sm+; on phones show edit/delete via long cards too */}
-      <p className="flex items-start gap-2 text-[10.5px] text-ink-muted px-1"><ShieldCheck size={13} className="shrink-0 mt-0.5 text-emerald-400" /> Tapping “Pay now” records the payment as an expense transaction from the selected wallet and marks the bill settled for {format(new Date(), "MMMM")}.</p>
+      <p className="flex items-start gap-2 text-[10.5px] text-ink-muted px-1"><ShieldCheck size={13} className="shrink-0 mt-0.5 text-accent-bright" /> Tapping “Pay now” records the payment as an expense transaction from the selected wallet and marks the bill settled for {format(new Date(), "MMMM")}.</p>
 
       {/* Mobile edit/delete for bills (since actions hidden on xs) */}
       {bills.length > 0 && (
@@ -133,7 +133,7 @@ export default function BillsPage() {
             <span key={b.id} className="inline-flex items-center gap-1 text-[10px] font-bold text-ink bg-pine-900 border border-white/12 rounded-full pl-2.5 pr-1 py-1">
               {b.name}
               <button onClick={() => setEditing(b.id)} aria-label={`Edit ${b.name}`} className="p-1.5 rounded-full hover:bg-white/5"><Pencil size={11} /></button>
-              <button onClick={() => setDeleting(b.id)} aria-label={`Delete ${b.name}`} className="p-1.5 rounded-full text-rose-400 hover:bg-rose-400/10"><Trash2 size={11} /></button>
+              <button onClick={() => setDeleting(b.id)} aria-label={`Delete ${b.name}`} className="p-1.5 rounded-full text-danger hover:bg-danger/10"><Trash2 size={11} /></button>
             </span>
           ))}
         </div>
@@ -210,7 +210,7 @@ function BillFormModal({
           <input type="checkbox" checked={autopay} onChange={(e) => setAutopay(e.target.checked)} className="w-4 h-4 accent-[#0F766E]" />
           <span className="text-[11px] font-bold text-ink">Auto-pay enabled <span className="block text-[9px] font-medium text-ink-muted normal-case">Flag for automatic payment (informational; actual auto-debit happens at your bank)</span></span>
         </label>
-        {error && <p className="text-xs font-semibold text-rose-400">{error}</p>}
+        {error && <p className="text-xs font-semibold text-danger">{error}</p>}
         <button
           onClick={() => {
             const val = parseFloat(amount.replace(/,/g, ""));
@@ -219,7 +219,7 @@ function BillFormModal({
             if (!Number.isInteger(day) || day < 1 || day > 31) { setError("Due day must be between 1 and 31."); return; }
             onSubmit({ name: name.trim(), amount: Math.round(val * 100) / 100, categoryId, dueDay: day, walletId: walletId || undefined, autopay });
           }}
-          className="w-full rounded-2xl bg-pine-900 text-accent-bright font-bold text-sm py-3.5 hover:bg-pine-800 transition-colors"
+          className="w-full rounded-2xl bg-accent text-white font-bold text-sm py-3.5 hover:bg-[#12836F] transition-colors"
         >
           {bill ? "Save changes" : "Add bill"}
         </button>

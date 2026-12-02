@@ -29,8 +29,7 @@ export default function TransactionRow({
       aria-label={`Edit transaction ${cat.name}`}
     >
       <span
-        className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
-        style={{ backgroundColor: `${cat.color}1f`, color: cat.color }}
+        className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 bg-white/[0.05] text-ink-muted"
       >
         <Icon size={18} strokeWidth={2} />
       </span>
@@ -47,14 +46,14 @@ export default function TransactionRow({
         <span
           className={cx(
             "text-[13px] font-bold tabular-nums",
-            isIncome ? "text-accent" : isTransfer ? "text-ink-muted" : "text-ink"
+            isIncome ? "text-accent-bright" : isTransfer ? "text-ink-muted" : "text-ink"
           )}
         >
           {isIncome ? "+" : isTransfer ? "" : "−"}{fmtPHP(tx.amount)}
         </span>
         <span className={cx(
           "hidden sm:flex w-5 h-5 items-center justify-center rounded-full",
-          isIncome ? "bg-accent/10 text-accent" : isTransfer ? "bg-white/5 text-ink" : "bg-[#E0634F]/10 text-[#E0634F]"
+          isIncome ? "bg-accent/[0.12] text-accent-bright" : isTransfer ? "bg-white/5 text-ink" : "bg-danger/10 text-danger"
         )}>
           {isIncome ? <ArrowDownLeft size={12} strokeWidth={2.5} /> : isTransfer ? <ArrowLeftRight size={11} strokeWidth={2.5} /> : <ArrowUpRight size={12} strokeWidth={2.5} />}
         </span>

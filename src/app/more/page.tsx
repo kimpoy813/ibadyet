@@ -7,13 +7,13 @@ import {
 } from "lucide-react";
 
 const LINKS = [
-  { href: "/transactions", label: "Transactions", desc: "Full ledger — search, filter, export", icon: TxnIcon, tint: "bg-sky-400/10 text-sky-300" },
-  { href: "/goals", label: "Savings Goals", desc: "Park money for big plans", icon: Target, tint: "bg-emerald-400/10 text-emerald-300" },
-  { href: "/bills", label: "Bills & Dues", desc: "Recurring payments, never late", icon: Receipt, tint: "bg-amber-400/10 text-amber-300" },
-  { href: "/reports", label: "Reports", desc: "Charts, trends and CSV export", icon: BarChart3, tint: "bg-violet-400/10 text-violet-300" },
-  { href: "/wallets", label: "Wallets", desc: "E-wallets, banks and cash", icon: Wallet, tint: "bg-teal-400/10 text-teal-300" },
-  { href: "/budgets", label: "Budgets", desc: "Monthly spending envelopes", icon: PieChart, tint: "bg-rose-400/10 text-rose-400" },
-  { href: "/settings", label: "Settings", desc: "Data backup, reset and about", icon: Settings, tint: "bg-white/10 text-ink-muted" },
+  { href: "/transactions", label: "Transactions", desc: "Full ledger — search, filter, export", icon: TxnIcon, tint: "bg-accent/[0.12] text-accent-bright" },
+  { href: "/goals", label: "Savings Goals", desc: "Park money for big plans", icon: Target, tint: "bg-accent/[0.12] text-accent-bright" },
+  { href: "/bills", label: "Bills & Dues", desc: "Recurring payments, never late", icon: Receipt, tint: "bg-accent/[0.12] text-accent-bright" },
+  { href: "/reports", label: "Reports", desc: "Charts, trends and CSV export", icon: BarChart3, tint: "bg-accent/[0.12] text-accent-bright" },
+  { href: "/wallets", label: "Wallets", desc: "E-wallets, banks and cash", icon: Wallet, tint: "bg-accent/[0.12] text-accent-bright" },
+  { href: "/budgets", label: "Budgets", desc: "Monthly spending envelopes", icon: PieChart, tint: "bg-accent/[0.12] text-accent-bright" },
+  { href: "/settings", label: "Settings", desc: "Data backup, reset and about", icon: Settings, tint: "bg-accent/[0.12] text-accent-bright" },
 ];
 
 export default function MorePage() {
